@@ -975,6 +975,8 @@ void BrlVectorListIterate
 
                     if (callback(temp, userdata) == 0)
                         ret = false;
+
+                    BrlDeleteHandle(temp);
                 }
 
                 return ret;
