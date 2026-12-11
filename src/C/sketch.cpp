@@ -73,7 +73,7 @@ static BrlSketchSegment DowncastSketchSegment
 
 
 BrlSketch BrlNewSketch(void) {
-    return DowncastObject(new Sketch());
+    return new SketchData(new Sketch());
 }
 
 
@@ -640,7 +640,7 @@ BrlSketchSegment BrlSketchGetSegment
         assert(sIntern != nullptr);
 
         if (sIntern != nullptr)
-            ret = new SketchSegmentData(sIntern->Get(index));
+            ret = DowncastSketchSegment(sIntern->Get(index));
     }
 
     return ret;

@@ -36,7 +36,7 @@ using namespace BRLCAD;
 
 
 BrlParabolicCylinder BrlNewParabolicCylinder(void) {
-    return DowncastObject(new ParabolicCylinder());
+    return new ParabolicCylinderData(new ParabolicCylinder());
 }
 
 
