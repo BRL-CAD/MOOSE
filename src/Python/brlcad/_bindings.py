@@ -258,7 +258,7 @@ _bind("BrlVectorListPolygonVertexNormalSetNormal",        None,       [c_void_p,
 _bind("BrlVectorListDisplaySpaceSetReferencePoint",        None,       [c_void_p, c_double, c_double, c_double])
 
 # -----------------------------------------------------------------------------
-# Combinations Function Signatures
+# Combination Function Signatures
 # -----------------------------------------------------------------------------
 _bind("BrlNewCombination",                    c_void_p,   [])
 _bind("BrlCombinationClassName",              c_char_p,   [])

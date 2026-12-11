@@ -53,8 +53,6 @@ class ConstDatabase(Handle):
             if not self._handle:
                 return False
 
-        if not os.path.exists(file_name):
-            return False
         c_file = ctypes.c_char_p(file_name.encode('utf-8'))
         status = _lib.BrlConstDatabaseLoad(self._handle, c_file)
 
@@ -103,8 +101,8 @@ class ConstDatabase(Handle):
         # --- THE FACTORY ROUTER ---
         # Match the C++ string to our Python classes
         if obj_type == "Combination":
-            from .Combinations import Combinations
-            return Combinations(handle=raw_handle)
+            from .Combination import Combination
+            return Combination(handle=raw_handle)
 
         elif obj_type == "Sphere":
             from .Sphere import Sphere

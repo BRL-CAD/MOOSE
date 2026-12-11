@@ -26,7 +26,7 @@
 
 from .Arb8 import Arb8
 from .BagOfTriangles import BagOfTriangles, Face
-from .Combinations import Combinations, TreeNode
+from .Combination import Combination, TreeNode
 from .Cone import Cone
 from .ConstDatabase import ConstDatabase
 from .Database import Database
@@ -74,7 +74,7 @@ from .VectorList import (
 __all__ = [
     'Arb8',
     'BagOfTriangles',
-    'Combinations',
+    'Combination',
     'Cone',
     'ConstDatabase',
     'Database',

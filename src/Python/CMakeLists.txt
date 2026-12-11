@@ -39,24 +39,33 @@ IF(NOT PYTHON_INSTALL_DIR)
 ENDIF()
 
 SET(PythonSources
+    brlcad/__init__.py
+    brlcad/_bindings.py
     brlcad/Arb8.py
     brlcad/BagOfTriangles.py
-    brlcad/Combinations.py
+    brlcad/Combination.py
     brlcad/Cone.py
     brlcad/ConstDatabase.py
     brlcad/Database.py
     brlcad/Ellipsoid.py
     brlcad/EllipticalTorus.py
     brlcad/FileDatabase.py
+    brlcad/Halfspace.py
     brlcad/Handle.py
     brlcad/HyperbolicCylinder.py
+    brlcad/Hyperboloid.py
     brlcad/MemoryDatabase.py
+    brlcad/NonManifoldGeometry.py
     brlcad/Object.py
+    brlcad/ParabolicCylinder.py
+    brlcad/Paraboloid.py
+    brlcad/Particle.py
+    brlcad/Pipe.py
+    brlcad/Sketch.py
     brlcad/Sphere.py
     brlcad/Torus.py
+    brlcad/Unknown.py
     brlcad/VectorList.py
-    brlcad/__init__.py
-    brlcad/_bindings.py
 )
 
 INSTALL(FILES ${PythonSources} DESTINATION ${PYTHON_INSTALL_DIR}/brlcad)

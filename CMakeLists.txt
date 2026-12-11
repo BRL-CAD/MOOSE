@@ -22,6 +22,8 @@
 #	@file CMakeLists.txt
 #########################################################################
 
+INCLUDE(CMakeDependentOption)
+
 CMAKE_MINIMUM_REQUIRED(VERSION 3.18)
 
 PROJECT(MOOSE)
@@ -36,6 +38,7 @@ OPTION(BRLCAD_USE_STATIC_LIBS "Link the BRL-CAD core libraries statically" ON)
 OPTION(MODULE_COMMANDSTRING "Build the command string module" OFF)
 OPTION(MODULE_C "Build the simplified C module" OFF)
 OPTION(MODULE_LUA "Build the Lua module" OFF)
+cmake_dependent_option(MODULE_PYTHON "Add the Python bindings" OFF "MODULE_C" OFF)
 
 # We need BRL-CAD
 IF(BRLCAD_USE_STATIC_LIBS)

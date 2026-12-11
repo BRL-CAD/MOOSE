@@ -28,7 +28,7 @@ from ._bindings import _lib
 from .Object import Object
 
 
-class Combinations(Object):
+class Combination(Object):
     """Combination database group primitive tracking container."""
 
     def __init__(self, *args, **kwargs):
