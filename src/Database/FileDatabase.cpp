@@ -48,7 +48,7 @@ bool FileDatabase::Load
         if (m_rtip != nullptr) {
             if (!BU_SETJUMP) {
                 DeRegisterCoreCallbacks();
-                rt_free_rti(m_rtip);
+                rt_i_destroy(m_rtip);
             }
 
             BU_UNSETJUMP;
@@ -79,7 +79,7 @@ bool FileDatabase::Load
                 m_wdbp = wdb_dbopen(dbip, RT_WDB_TYPE_DB_DISK); // takes ownership of dbip
 
                 if (m_wdbp != nullptr) {
-                    m_rtip = rt_new_rti(m_wdbp->dbip);          // clones dbip
+                    m_rtip = rt_i_create(m_wdbp->dbip);         // clones dbip
 
                     if (m_rtip != nullptr) {
                         rt_init_resource(m_resp, 0, m_rtip);

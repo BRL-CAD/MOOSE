@@ -49,7 +49,7 @@ MemoryDatabase::MemoryDatabase(void) : Database() {
             m_wdbp = wdb_dbopen(dbip, RT_WDB_TYPE_DB_INMEM); // takes ownership of dbip
 
             if (m_wdbp != nullptr) {
-                m_rtip = rt_new_rti(m_wdbp->dbip);           // clones dbip
+                m_rtip = rt_i_create(m_wdbp->dbip);           // clones dbip
 
                 if (m_rtip != nullptr) {
                     rt_init_resource(m_resp, 0, m_rtip);
@@ -96,7 +96,7 @@ bool MemoryDatabase::Load
             }
 
             if (m_rtip != nullptr) {
-                rt_free_rti(m_rtip);
+                rt_i_destroy(m_rtip);
                 m_rtip = nullptr;
             }
 
@@ -107,7 +107,7 @@ bool MemoryDatabase::Load
             m_wdbp = wdb_dbopen(dbip, RT_WDB_TYPE_DB_INMEM);
 
             if (m_wdbp != nullptr) {
-                m_rtip = rt_new_rti(m_wdbp->dbip);
+                m_rtip = rt_i_create(m_wdbp->dbip);
 
                 if (m_rtip != nullptr) {
                     rt_init_resource(m_resp, 0, m_rtip);
@@ -127,7 +127,7 @@ bool MemoryDatabase::Load
             else
                 db_close(dbip);
 
-            rt_free_rti(source);
+            rt_i_destroy(source);
         }
     }
 
@@ -158,7 +158,7 @@ bool MemoryDatabase::Load
             }
 
             if (m_rtip != nullptr) {
-                rt_free_rti(m_rtip);
+                rt_i_destroy(m_rtip);
                 m_rtip = nullptr;
             }
 
@@ -169,7 +169,7 @@ bool MemoryDatabase::Load
             m_wdbp = wdb_dbopen(dbip, RT_WDB_TYPE_DB_INMEM);
 
             if (m_wdbp != nullptr) {
-                m_rtip = rt_new_rti(m_wdbp->dbip);
+                m_rtip = rt_i_create(m_wdbp->dbip);
 
                 if (m_rtip != nullptr) {
                     rt_init_resource(m_resp, 0, m_rtip);
@@ -189,7 +189,7 @@ bool MemoryDatabase::Load
             else
                 db_close(dbip);
 
-            rt_free_rti(source);
+            rt_i_destroy(source);
         }
     }
 

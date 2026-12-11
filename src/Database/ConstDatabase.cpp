@@ -82,7 +82,7 @@ ConstDatabase::~ConstDatabase(void) {
     if (m_rtip != nullptr) {
         if (!BU_SETJUMP) {
             DeRegisterCoreCallbacks();
-            rt_free_rti(m_rtip);
+            rt_i_destroy(m_rtip);
         }
 
         BU_UNSETJUMP;
@@ -103,7 +103,7 @@ bool ConstDatabase::Load
         if (m_rtip != nullptr) {
             if (!BU_SETJUMP) {
                 DeRegisterCoreCallbacks();
-                rt_free_rti(m_rtip);
+                rt_i_destroy(m_rtip);
             }
 
             BU_UNSETJUMP;
@@ -126,7 +126,7 @@ bool ConstDatabase::Load
 
                 if (!BU_SETJUMP) {
                     DeRegisterCoreCallbacks();
-                    rt_free_rti(m_rtip);
+                    rt_i_destroy(m_rtip);
                 }
 
                 m_rtip = nullptr;
