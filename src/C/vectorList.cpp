@@ -26,12 +26,98 @@
 #include <cassert>
 
 #include <brlcad/VectorList.h>
+
 #include <brlcad/C/vectorList.h>
 
 #include "casts.h"
 
 
 using namespace BRLCAD;
+
+
+static BrlVectorListElement DowncastVectorListElement
+(
+    VectorList::Element* el
+) {
+    BrlVectorListElement ret = nullptr;
+
+    if (el != nullptr) {
+        switch (el->Type()) {
+        case VectorList::Element::ElementType::PointDraw:
+            ret = new VectorListPointDrawData(static_cast<VectorList::PointDraw*>(el));
+            break;
+
+        case VectorList::Element::ElementType::PointSize:
+            ret = new VectorListPointSizeData(static_cast<VectorList::PointSize*>(el));
+            break;
+
+        case VectorList::Element::ElementType::LineMove:
+            ret = new VectorListLineMoveData(static_cast<VectorList::LineMove*>(el));
+            break;
+
+        case VectorList::Element::ElementType::LineDraw:
+            ret = new VectorListLineDrawData(static_cast<VectorList::LineDraw*>(el));
+            break;
+
+        case VectorList::Element::ElementType::LineWidth:
+            ret = new VectorListLineWidthData(static_cast<VectorList::LineWidth*>(el));
+            break;
+
+        case VectorList::Element::ElementType::TriangleStart:
+            ret = new VectorListTriangleStartData(static_cast<VectorList::TriangleStart*>(el));
+            break;
+
+        case VectorList::Element::ElementType::TriangleMove:
+            ret = new VectorListTriangleMoveData(static_cast<VectorList::TriangleMove*>(el));
+            break;
+
+        case VectorList::Element::ElementType::TriangleDraw:
+            ret = new VectorListTriangleDrawData(static_cast<VectorList::TriangleDraw*>(el));
+            break;
+
+        case VectorList::Element::ElementType::TriangleEnd:
+            ret = new VectorListTriangleEndData(static_cast<VectorList::TriangleEnd*>(el));
+            break;
+
+        case VectorList::Element::ElementType::TriangleVertexNormal:
+            ret = new VectorListTriangleVertexNormalData(static_cast<VectorList::TriangleVertexNormal*>(el));
+            break;
+
+        case VectorList::Element::ElementType::PolygonStart:
+            ret = new VectorListPolygonStartData(static_cast<VectorList::PolygonStart*>(el));
+            break;
+
+        case VectorList::Element::ElementType::PolygonMove:
+            ret = new VectorListPolygonMoveData(static_cast<VectorList::PolygonMove*>(el));
+            break;
+
+        case VectorList::Element::ElementType::PolygonDraw:
+            ret = new VectorListPolygonDrawData(static_cast<VectorList::PolygonDraw*>(el));
+            break;
+
+        case VectorList::Element::ElementType::PolygonEnd:
+            ret = new VectorListPolygonEndData(static_cast<VectorList::PolygonEnd*>(el));
+            break;
+
+        case VectorList::Element::ElementType::PolygonVertexNormal:
+            ret = new VectorListPolygonVertexNormalData(static_cast<VectorList::PolygonVertexNormal*>(el));
+            break;
+
+        case VectorList::Element::ElementType::DisplaySpace:
+            ret = new VectorListDisplaySpaceData(static_cast<VectorList::DisplaySpace*>(el));
+            break;
+
+        case VectorList::Element::ElementType::ModelSpace:
+            ret = new VectorListModelSpaceData(static_cast<VectorList::ModelSpace*>(el));
+            break;
+
+        default:
+            ret = new VectorListElementData(el);
+        }
+    }
+
+    return ret;
+}
 
 
 BrlVectorList BrlNewVectorList(void) {
@@ -54,108 +140,78 @@ BrlVectorListElementElementType BrlVectorListElementType
             case VectorList::Element::ElementType::PointDraw:
                 ret = BrlVectorListElementElementTypePointDraw;
                 break;
+
             case VectorList::Element::ElementType::PointSize:
                 ret = BrlVectorListElementElementTypePointSize;
                 break;
+
             case VectorList::Element::ElementType::LineMove:
                 ret = BrlVectorListElementElementTypeLineMove;
                 break;
+
             case VectorList::Element::ElementType::LineDraw:
                 ret = BrlVectorListElementElementTypeLineDraw;
                 break;
+
             case VectorList::Element::ElementType::LineWidth:
                 ret = BrlVectorListElementElementTypeLineWidth;
                 break;
+
             case VectorList::Element::ElementType::TriangleStart:
                 ret = BrlVectorListElementElementTypeTriangleStart;
                 break;
+
             case VectorList::Element::ElementType::TriangleMove:
                 ret = BrlVectorListElementElementTypeTriangleMove;
                 break;
+
             case VectorList::Element::ElementType::TriangleDraw:
                 ret = BrlVectorListElementElementTypeTriangleDraw;
                 break;
+
             case VectorList::Element::ElementType::TriangleEnd:
                 ret = BrlVectorListElementElementTypeTriangleEnd;
                 break;
+
             case VectorList::Element::ElementType::TriangleVertexNormal:
                 ret = BrlVectorListElementElementTypeTriangleVertexNormal;
                 break;
+
             case VectorList::Element::ElementType::PolygonStart:
                 ret = BrlVectorListElementElementTypePolygonStart;
                 break;
+
             case VectorList::Element::ElementType::PolygonMove:
                 ret = BrlVectorListElementElementTypePolygonMove;
                 break;
+
             case VectorList::Element::ElementType::PolygonDraw:
                 ret = BrlVectorListElementElementTypePolygonDraw;
                 break;
+
             case VectorList::Element::ElementType::PolygonEnd:
                 ret = BrlVectorListElementElementTypePolygonEnd;
                 break;
+
             case VectorList::Element::ElementType::PolygonVertexNormal:
                 ret = BrlVectorListElementElementTypePolygonVertexNormal;
                 break;
+
             case VectorList::Element::ElementType::DisplaySpace:
                 ret = BrlVectorListElementElementTypeDisplaySpace;
                 break;
+
             case VectorList::Element::ElementType::ModelSpace:
                 ret = BrlVectorListElementElementTypeModelSpace;
                 break;
+
+            default:
+                ret = BrlVectorListElementElementTypeModelSpace;
             }
         }
     }
 
     return ret;
-}
-
-
-static BrlVectorListElement DowncastVectorListElement
-(
-    VectorList::Element* el,
-    bool                 owned = true
-) {
-    if (el == nullptr)
-        return nullptr;
-
-    switch (el->Type()) {
-    case VectorList::Element::ElementType::PointDraw:
-        return new VectorListPointDrawData(static_cast<VectorList::PointDraw*>(el));
-    case VectorList::Element::ElementType::PointSize:
-        return new VectorListPointSizeData(static_cast<VectorList::PointSize*>(el));
-    case VectorList::Element::ElementType::LineMove:
-        return new VectorListLineMoveData(static_cast<VectorList::LineMove*>(el));
-    case VectorList::Element::ElementType::LineDraw:
-        return new VectorListLineDrawData(static_cast<VectorList::LineDraw*>(el));
-    case VectorList::Element::ElementType::LineWidth:
-        return new VectorListLineWidthData(static_cast<VectorList::LineWidth*>(el));
-    case VectorList::Element::ElementType::TriangleStart:
-        return new VectorListTriangleStartData(static_cast<VectorList::TriangleStart*>(el));
-    case VectorList::Element::ElementType::TriangleMove:
-        return new VectorListTriangleMoveData(static_cast<VectorList::TriangleMove*>(el));
-    case VectorList::Element::ElementType::TriangleDraw:
-        return new VectorListTriangleDrawData(static_cast<VectorList::TriangleDraw*>(el));
-    case VectorList::Element::ElementType::TriangleEnd:
-        return new VectorListTriangleEndData(static_cast<VectorList::TriangleEnd*>(el));
-    case VectorList::Element::ElementType::TriangleVertexNormal:
-        return new VectorListTriangleVertexNormalData(static_cast<VectorList::TriangleVertexNormal*>(el));
-    case VectorList::Element::ElementType::PolygonStart:
-        return new VectorListPolygonStartData(static_cast<VectorList::PolygonStart*>(el));
-    case VectorList::Element::ElementType::PolygonMove:
-        return new VectorListPolygonMoveData(static_cast<VectorList::PolygonMove*>(el));
-    case VectorList::Element::ElementType::PolygonDraw:
-        return new VectorListPolygonDrawData(static_cast<VectorList::PolygonDraw*>(el));
-    case VectorList::Element::ElementType::PolygonEnd:
-        return new VectorListPolygonEndData(static_cast<VectorList::PolygonEnd*>(el));
-    case VectorList::Element::ElementType::PolygonVertexNormal:
-        return new VectorListPolygonVertexNormalData(static_cast<VectorList::PolygonVertexNormal*>(el));
-    case VectorList::Element::ElementType::DisplaySpace:
-        return new VectorListDisplaySpaceData(static_cast<VectorList::DisplaySpace*>(el));
-    case VectorList::Element::ElementType::ModelSpace:
-        return new VectorListModelSpaceData(static_cast<VectorList::ModelSpace*>(el));
-    default:
-        return new VectorListElementData(el);
-    }
 }
 
 
@@ -193,7 +249,7 @@ BrlVector3D BrlVectorListPointDrawPoint
 void BrlVectorListPointDrawSetPoint
 (
     BrlVectorListPointDraw pointDraw,
-    double x, double y, double z
+    double                 x, double y, double z
 ) {
     if (pointDraw != nullptr) {
         VectorList::PointDraw* pd = CastVectorListPointDraw(pointDraw);
@@ -239,7 +295,7 @@ double BrlVectorListPointSizeSize
 void BrlVectorListPointSizeSetSize
 (
     BrlVectorListPointSize pointSize,
-    double size
+    double                 size
 ) {
     if (pointSize != nullptr) {
         VectorList::PointSize* ps = CastVectorListPointSize(pointSize);
@@ -285,7 +341,7 @@ BrlVector3D BrlVectorListLineMovePoint
 void BrlVectorListLineMoveSetPoint
 (
     BrlVectorListLineMove lineMove,
-    double x, double y, double z
+    double                x, double y, double z
 ) {
     if (lineMove != nullptr) {
         VectorList::LineMove* lm = CastVectorListLineMove(lineMove);
@@ -331,7 +387,7 @@ BrlVector3D BrlVectorListLineDrawPoint
 void BrlVectorListLineDrawSetPoint
 (
     BrlVectorListLineDraw lineDraw,
-    double x, double y, double z
+    double                x, double y, double z
 ) {
     if (lineDraw != nullptr) {
         VectorList::LineDraw* ld = CastVectorListLineDraw(lineDraw);
@@ -377,7 +433,7 @@ double BrlVectorListLineWidthWidth
 void BrlVectorListLineWidthSetWidth
 (
     BrlVectorListLineWidth lineWidth,
-    double width
+    double                 width
 ) {
     if (lineWidth != nullptr) {
         VectorList::LineWidth* lw = CastVectorListLineWidth(lineWidth);
@@ -423,7 +479,7 @@ BrlVector3D BrlVectorListTriangleStartNormal
 void BrlVectorListTriangleStartSetNormal
 (
     BrlVectorListTriangleStart triangleStart,
-    double x, double y, double z
+    double                     x, double y, double z
 ) {
     if (triangleStart != nullptr) {
         VectorList::TriangleStart* ts = CastVectorListTriangleStart(triangleStart);
@@ -469,7 +525,7 @@ BrlVector3D BrlVectorListTriangleMovePoint
 void BrlVectorListTriangleMoveSetPoint
 (
     BrlVectorListTriangleMove triangleMove,
-    double x, double y, double z
+    double                    x, double y, double z
 ) {
     if (triangleMove != nullptr) {
         VectorList::TriangleMove* tm = CastVectorListTriangleMove(triangleMove);
@@ -515,7 +571,7 @@ BrlVector3D BrlVectorListTriangleDrawPoint
 void BrlVectorListTriangleDrawSetPoint
 (
     BrlVectorListTriangleDraw triangleDraw,
-    double x, double y, double z
+    double                    x, double y, double z
 ) {
     if (triangleDraw != nullptr) {
         VectorList::TriangleDraw* td = CastVectorListTriangleDraw(triangleDraw);
@@ -561,7 +617,7 @@ BrlVector3D BrlVectorListTriangleEndPoint
 void BrlVectorListTriangleEndSetPoint
 (
     BrlVectorListTriangleEnd triangleEnd,
-    double x, double y, double z
+    double                   x, double y, double z
 ) {
     if (triangleEnd != nullptr) {
         VectorList::TriangleEnd* te = CastVectorListTriangleEnd(triangleEnd);
@@ -607,7 +663,7 @@ BrlVector3D BrlVectorListTriangleVertexNormalNormal
 void BrlVectorListTriangleVertexNormalSetNormal
 (
     BrlVectorListTriangleVertexNormal triangleVertexNormal,
-    double x, double y, double z
+    double                            x, double y, double z
 ) {
     if (triangleVertexNormal != nullptr) {
         VectorList::TriangleVertexNormal* tvn = CastVectorListTriangleVertexNormal(triangleVertexNormal);
@@ -653,7 +709,7 @@ BrlVector3D BrlVectorListPolygonStartNormal
 void BrlVectorListPolygonStartSetNormal
 (
     BrlVectorListPolygonStart polygonStart,
-    double x, double y, double z
+    double                    x, double y, double z
 ) {
     if (polygonStart != nullptr) {
         VectorList::PolygonStart* ps = CastVectorListPolygonStart(polygonStart);
@@ -699,7 +755,7 @@ BrlVector3D BrlVectorListPolygonMovePoint
 void BrlVectorListPolygonMoveSetPoint
 (
     BrlVectorListPolygonMove polygonMove,
-    double x, double y, double z
+    double                   x, double y, double z
 ) {
     if (polygonMove != nullptr) {
         VectorList::PolygonMove* pm = CastVectorListPolygonMove(polygonMove);
@@ -745,7 +801,7 @@ BrlVector3D BrlVectorListPolygonDrawPoint
 void BrlVectorListPolygonDrawSetPoint
 (
     BrlVectorListPolygonDraw polygonDraw,
-    double x, double y, double z
+    double                   x, double y, double z
 ) {
     if (polygonDraw != nullptr) {
         VectorList::PolygonDraw* pd = CastVectorListPolygonDraw(polygonDraw);
@@ -791,7 +847,7 @@ BrlVector3D BrlVectorListPolygonEndPoint
 void BrlVectorListPolygonEndSetPoint
 (
     BrlVectorListPolygonEnd polygonEnd,
-    double x, double y, double z
+    double                  x, double y, double z
 ) {
     if (polygonEnd != nullptr) {
         VectorList::PolygonEnd* pe = CastVectorListPolygonEnd(polygonEnd);
@@ -837,7 +893,7 @@ BrlVector3D BrlVectorListPolygonVertexNormalNormal
 void BrlVectorListPolygonVertexNormalSetNormal
 (
     BrlVectorListPolygonVertexNormal polygonVertexNormal,
-    double x, double y, double z
+    double                           x, double y, double z
 ) {
     if (polygonVertexNormal != nullptr) {
         VectorList::PolygonVertexNormal* pvn = CastVectorListPolygonVertexNormal(polygonVertexNormal);
@@ -906,19 +962,22 @@ void BrlVectorListIterate
     BrlVectorListCallback callback,
     void*                 userdata
 ) {
-    if (vlist != nullptr) {
+    if ((vlist != nullptr) && (callback != nullptr)) {
         VectorList* vl = CastVectorList(vlist);
         assert(vl != nullptr);
 
-        if (vl != nullptr && callback != nullptr) {
+        if (vl != nullptr) {
             vl->Iterate([callback, userdata](VectorList::Element* el) -> bool {
+                bool ret = true;
+
                 if (el != nullptr) {
-                    BrlVectorListElement wrapped = DowncastVectorListElement(el);
-                    int res = callback(wrapped, userdata);
-                    if (res == 0)
-                        return false;
+                    BrlVectorListElement temp = DowncastVectorListElement(el);
+
+                    if (callback(temp, userdata) == 0)
+                        ret = false;
                 }
-                return true;
+
+                return ret;
             });
         }
     }

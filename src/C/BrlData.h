@@ -76,23 +76,23 @@ extern const char* const Vector2DMagic;
 extern const char* const Vector3DMagic;
 extern const char* const VectorListMagic;
 extern const char* const VectorListElementMagic;
-extern const char* const VectorListDisplaySpaceMagic;
 extern const char* const VectorListPointDrawMagic;
 extern const char* const VectorListPointSizeMagic;
 extern const char* const VectorListLineMoveMagic;
 extern const char* const VectorListLineDrawMagic;
 extern const char* const VectorListLineWidthMagic;
-extern const char* const VectorListModelSpaceMagic;
-extern const char* const VectorListPolygonStartMagic;
-extern const char* const VectorListPolygonMoveMagic;
-extern const char* const VectorListPolygonDrawMagic;
-extern const char* const VectorListPolygonEndMagic;
-extern const char* const VectorListPolygonVertexNormalMagic;
 extern const char* const VectorListTriangleStartMagic;
 extern const char* const VectorListTriangleMoveMagic;
 extern const char* const VectorListTriangleDrawMagic;
 extern const char* const VectorListTriangleEndMagic;
 extern const char* const VectorListTriangleVertexNormalMagic;
+extern const char* const VectorListPolygonStartMagic;
+extern const char* const VectorListPolygonMoveMagic;
+extern const char* const VectorListPolygonDrawMagic;
+extern const char* const VectorListPolygonEndMagic;
+extern const char* const VectorListPolygonVertexNormalMagic;
+extern const char* const VectorListDisplaySpaceMagic;
+extern const char* const VectorListModelSpaceMagic;
 extern const char* const ConstDatabaseMagic;
 extern const char* const FileDatabaseMagic;
 extern const char* const MemoryDatabaseMagic;
@@ -210,12 +210,6 @@ public:
 };
 
 
-class VectorListDisplaySpaceData : public ValueData<BRLCAD::VectorList::DisplaySpace*> {
-public:
-    VectorListDisplaySpaceData(BRLCAD::VectorList::DisplaySpace* pointer) : ValueData(VectorListDisplaySpaceMagic, pointer) {}
-};
-
-
 class VectorListPointDrawData : public ValueData<BRLCAD::VectorList::PointDraw*> {
 public:
     VectorListPointDrawData(BRLCAD::VectorList::PointDraw* pointer) : ValueData(VectorListPointDrawMagic, pointer) {}
@@ -246,9 +240,33 @@ public:
 };
 
 
-class VectorListModelSpaceData : public ValueData<BRLCAD::VectorList::ModelSpace*> {
+class VectorListTriangleStartData : public ValueData<BRLCAD::VectorList::TriangleStart*> {
 public:
-    VectorListModelSpaceData(BRLCAD::VectorList::ModelSpace* pointer) : ValueData(VectorListModelSpaceMagic, pointer) {}
+    VectorListTriangleStartData(BRLCAD::VectorList::TriangleStart* pointer) : ValueData(VectorListTriangleStartMagic, pointer) {}
+};
+
+
+class VectorListTriangleMoveData : public ValueData<BRLCAD::VectorList::TriangleMove*> {
+public:
+    VectorListTriangleMoveData(BRLCAD::VectorList::TriangleMove* pointer) : ValueData(VectorListTriangleMoveMagic, pointer) {}
+};
+
+
+class VectorListTriangleDrawData : public ValueData<BRLCAD::VectorList::TriangleDraw*> {
+public:
+    VectorListTriangleDrawData(BRLCAD::VectorList::TriangleDraw* pointer) : ValueData(VectorListTriangleDrawMagic, pointer) {}
+};
+
+
+class VectorListTriangleEndData : public ValueData<BRLCAD::VectorList::TriangleEnd*> {
+public:
+    VectorListTriangleEndData(BRLCAD::VectorList::TriangleEnd* pointer) : ValueData(VectorListTriangleEndMagic, pointer) {}
+};
+
+
+class VectorListTriangleVertexNormalData : public ValueData<BRLCAD::VectorList::TriangleVertexNormal*> {
+public:
+    VectorListTriangleVertexNormalData(BRLCAD::VectorList::TriangleVertexNormal* pointer) : ValueData(VectorListTriangleVertexNormalMagic, pointer) {}
 };
 
 
@@ -282,33 +300,15 @@ public:
 };
 
 
-class VectorListTriangleStartData : public ValueData<BRLCAD::VectorList::TriangleStart*> {
+class VectorListDisplaySpaceData : public ValueData<BRLCAD::VectorList::DisplaySpace*> {
 public:
-    VectorListTriangleStartData(BRLCAD::VectorList::TriangleStart* pointer) : ValueData(VectorListTriangleStartMagic, pointer) {}
+    VectorListDisplaySpaceData(BRLCAD::VectorList::DisplaySpace* pointer) : ValueData(VectorListDisplaySpaceMagic, pointer) {}
 };
 
 
-class VectorListTriangleMoveData : public ValueData<BRLCAD::VectorList::TriangleMove*> {
+class VectorListModelSpaceData : public ValueData<BRLCAD::VectorList::ModelSpace*> {
 public:
-    VectorListTriangleMoveData(BRLCAD::VectorList::TriangleMove* pointer) : ValueData(VectorListTriangleMoveMagic, pointer) {}
-};
-
-
-class VectorListTriangleDrawData : public ValueData<BRLCAD::VectorList::TriangleDraw*> {
-public:
-    VectorListTriangleDrawData(BRLCAD::VectorList::TriangleDraw* pointer) : ValueData(VectorListTriangleDrawMagic, pointer) {}
-};
-
-
-class VectorListTriangleEndData : public ValueData<BRLCAD::VectorList::TriangleEnd*> {
-public:
-    VectorListTriangleEndData(BRLCAD::VectorList::TriangleEnd* pointer) : ValueData(VectorListTriangleEndMagic, pointer) {}
-};
-
-
-class VectorListTriangleVertexNormalData : public ValueData<BRLCAD::VectorList::TriangleVertexNormal*> {
-public:
-    VectorListTriangleVertexNormalData(BRLCAD::VectorList::TriangleVertexNormal* pointer) : ValueData(VectorListTriangleVertexNormalMagic, pointer) {}
+    VectorListModelSpaceData(BRLCAD::VectorList::ModelSpace* pointer) : ValueData(VectorListModelSpaceMagic, pointer) {}
 };
 
 

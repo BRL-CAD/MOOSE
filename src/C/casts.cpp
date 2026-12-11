@@ -46,23 +46,23 @@ BrlData* CastHandle
             (handleMagic == Vector3DMagic) ||
             (handleMagic == VectorListMagic) ||
             (handleMagic == VectorListElementMagic) ||
-            (handleMagic == VectorListDisplaySpaceMagic) ||
             (handleMagic == VectorListPointDrawMagic) ||
             (handleMagic == VectorListPointSizeMagic) ||
             (handleMagic == VectorListLineMoveMagic) ||
             (handleMagic == VectorListLineDrawMagic) ||
             (handleMagic == VectorListLineWidthMagic) ||
-            (handleMagic == VectorListModelSpaceMagic) ||
-            (handleMagic == VectorListPolygonStartMagic) ||
-            (handleMagic == VectorListPolygonMoveMagic) ||
-            (handleMagic == VectorListPolygonDrawMagic) ||
-            (handleMagic == VectorListPolygonEndMagic) ||
-            (handleMagic == VectorListPolygonVertexNormalMagic) ||
             (handleMagic == VectorListTriangleStartMagic) ||
             (handleMagic == VectorListTriangleMoveMagic) ||
             (handleMagic == VectorListTriangleDrawMagic) ||
             (handleMagic == VectorListTriangleEndMagic) ||
             (handleMagic == VectorListTriangleVertexNormalMagic) ||
+            (handleMagic == VectorListPolygonStartMagic) ||
+            (handleMagic == VectorListPolygonMoveMagic) ||
+            (handleMagic == VectorListPolygonDrawMagic) ||
+            (handleMagic == VectorListPolygonEndMagic) ||
+            (handleMagic == VectorListPolygonVertexNormalMagic) ||
+            (handleMagic == VectorListDisplaySpaceMagic) ||
+            (handleMagic == VectorListModelSpaceMagic) ||
             (handleMagic == ConstDatabaseMagic) ||
             (handleMagic == FileDatabaseMagic) ||
             (handleMagic == MemoryDatabaseMagic) ||
@@ -167,18 +167,17 @@ VectorList* CastVectorList
 }
 
 
-BRLCAD::VectorList::Element* CastVectorListElement
+VectorList::Element* CastVectorListElement
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::Element* ret = nullptr;
+    VectorList::Element* ret = nullptr;
+
     if (handle != nullptr) {
         const char* magic = handle->Magic();
 
         if (magic == VectorListElementMagic)
             ret = static_cast<VectorListElementData*>(handle)->Value();
-        else if (magic == VectorListDisplaySpaceMagic)
-            ret = static_cast<VectorListDisplaySpaceData*>(handle)->Value();
         else if (magic == VectorListPointDrawMagic)
             ret = static_cast<VectorListPointDrawData*>(handle)->Value();
         else if (magic == VectorListPointSizeMagic)
@@ -189,18 +188,6 @@ BRLCAD::VectorList::Element* CastVectorListElement
             ret = static_cast<VectorListLineDrawData*>(handle)->Value();
         else if (magic == VectorListLineWidthMagic)
             ret = static_cast<VectorListLineWidthData*>(handle)->Value();
-        else if (magic == VectorListModelSpaceMagic)
-            ret = static_cast<VectorListModelSpaceData*>(handle)->Value();
-        else if (magic == VectorListPolygonStartMagic)
-            ret = static_cast<VectorListPolygonStartData*>(handle)->Value();
-        else if (magic == VectorListPolygonMoveMagic)
-            ret = static_cast<VectorListPolygonMoveData*>(handle)->Value();
-        else if (magic == VectorListPolygonDrawMagic)
-            ret = static_cast<VectorListPolygonDrawData*>(handle)->Value();
-        else if (magic == VectorListPolygonEndMagic)
-            ret = static_cast<VectorListPolygonEndData*>(handle)->Value();
-        else if (magic == VectorListPolygonVertexNormalMagic)
-            ret = static_cast<VectorListPolygonVertexNormalData*>(handle)->Value();
         else if (magic == VectorListTriangleStartMagic)
             ret = static_cast<VectorListTriangleStartData*>(handle)->Value();
         else if (magic == VectorListTriangleMoveMagic)
@@ -211,264 +198,313 @@ BRLCAD::VectorList::Element* CastVectorListElement
             ret = static_cast<VectorListTriangleEndData*>(handle)->Value();
         else if (magic == VectorListTriangleVertexNormalMagic)
             ret = static_cast<VectorListTriangleVertexNormalData*>(handle)->Value();
+        else if (magic == VectorListPolygonStartMagic)
+            ret = static_cast<VectorListPolygonStartData*>(handle)->Value();
+        else if (magic == VectorListPolygonMoveMagic)
+            ret = static_cast<VectorListPolygonMoveData*>(handle)->Value();
+        else if (magic == VectorListPolygonDrawMagic)
+            ret = static_cast<VectorListPolygonDrawData*>(handle)->Value();
+        else if (magic == VectorListPolygonEndMagic)
+            ret = static_cast<VectorListPolygonEndData*>(handle)->Value();
+        else if (magic == VectorListPolygonVertexNormalMagic)
+            ret = static_cast<VectorListPolygonVertexNormalData*>(handle)->Value();
+        else if (magic == VectorListDisplaySpaceMagic)
+            ret = static_cast<VectorListDisplaySpaceData*>(handle)->Value();
+        else if (magic == VectorListModelSpaceMagic)
+            ret = static_cast<VectorListModelSpaceData*>(handle)->Value();
         else
             bu_log("CastVectorListElement: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::DisplaySpace* CastVectorListDisplaySpace
+VectorList::PointDraw* CastVectorListPointDraw
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::DisplaySpace* ret = nullptr;
-    if (handle != nullptr) {
-        if (handle->Magic() == VectorListDisplaySpaceMagic)
-            ret = static_cast<VectorListDisplaySpaceData*>(handle)->Value();
-        else
-            bu_log("CastVectorListDisplaySpace: wrong handle");
-    }
-    return ret;
-}
+    VectorList::PointDraw* ret = nullptr;
 
-
-BRLCAD::VectorList::PointDraw* CastVectorListPointDraw
-(
-    BrlHandle handle
-) {
-    BRLCAD::VectorList::PointDraw* ret = nullptr;
     if (handle != nullptr) {
         if (handle->Magic() == VectorListPointDrawMagic)
             ret = static_cast<VectorListPointDrawData*>(handle)->Value();
         else
             bu_log("CastVectorListPointDraw: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::PointSize* CastVectorListPointSize
+VectorList::PointSize* CastVectorListPointSize
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::PointSize* ret = nullptr;
+    VectorList::PointSize* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == VectorListPointSizeMagic)
             ret = static_cast<VectorListPointSizeData*>(handle)->Value();
         else
             bu_log("CastVectorListPointSize: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::LineMove* CastVectorListLineMove
+VectorList::LineMove* CastVectorListLineMove
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::LineMove* ret = nullptr;
+    VectorList::LineMove* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == VectorListLineMoveMagic)
             ret = static_cast<VectorListLineMoveData*>(handle)->Value();
         else
             bu_log("CastVectorListLineMove: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::LineDraw* CastVectorListLineDraw
+VectorList::LineDraw* CastVectorListLineDraw
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::LineDraw* ret = nullptr;
+    VectorList::LineDraw* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == VectorListLineDrawMagic)
             ret = static_cast<VectorListLineDrawData*>(handle)->Value();
         else
             bu_log("CastVectorListLineDraw: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::LineWidth* CastVectorListLineWidth
+VectorList::LineWidth* CastVectorListLineWidth
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::LineWidth* ret = nullptr;
+    VectorList::LineWidth* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == VectorListLineWidthMagic)
             ret = static_cast<VectorListLineWidthData*>(handle)->Value();
         else
             bu_log("CastVectorListLineWidth: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::ModelSpace* CastVectorListModelSpace
+VectorList::TriangleStart* CastVectorListTriangleStart
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::ModelSpace* ret = nullptr;
-    if (handle != nullptr) {
-        if (handle->Magic() == VectorListModelSpaceMagic)
-            ret = static_cast<VectorListModelSpaceData*>(handle)->Value();
-        else
-            bu_log("CastVectorListModelSpace: wrong handle");
-    }
-    return ret;
-}
+    VectorList::TriangleStart* ret = nullptr;
 
-
-BRLCAD::VectorList::PolygonStart* CastVectorListPolygonStart
-(
-    BrlHandle handle
-) {
-    BRLCAD::VectorList::PolygonStart* ret = nullptr;
-    if (handle != nullptr) {
-        if (handle->Magic() == VectorListPolygonStartMagic)
-            ret = static_cast<VectorListPolygonStartData*>(handle)->Value();
-        else
-            bu_log("CastVectorListPolygonStart: wrong handle");
-    }
-    return ret;
-}
-
-
-BRLCAD::VectorList::PolygonMove* CastVectorListPolygonMove
-(
-    BrlHandle handle
-) {
-    BRLCAD::VectorList::PolygonMove* ret = nullptr;
-    if (handle != nullptr) {
-        if (handle->Magic() == VectorListPolygonMoveMagic)
-            ret = static_cast<VectorListPolygonMoveData*>(handle)->Value();
-        else
-            bu_log("CastVectorListPolygonMove: wrong handle");
-    }
-    return ret;
-}
-
-
-BRLCAD::VectorList::PolygonDraw* CastVectorListPolygonDraw
-(
-    BrlHandle handle
-) {
-    BRLCAD::VectorList::PolygonDraw* ret = nullptr;
-    if (handle != nullptr) {
-        if (handle->Magic() == VectorListPolygonDrawMagic)
-            ret = static_cast<VectorListPolygonDrawData*>(handle)->Value();
-        else
-            bu_log("CastVectorListPolygonDraw: wrong handle");
-    }
-    return ret;
-}
-
-
-BRLCAD::VectorList::PolygonEnd* CastVectorListPolygonEnd
-(
-    BrlHandle handle
-) {
-    BRLCAD::VectorList::PolygonEnd* ret = nullptr;
-    if (handle != nullptr) {
-        if (handle->Magic() == VectorListPolygonEndMagic)
-            ret = static_cast<VectorListPolygonEndData*>(handle)->Value();
-        else
-            bu_log("CastVectorListPolygonEnd: wrong handle");
-    }
-    return ret;
-}
-
-
-BRLCAD::VectorList::PolygonVertexNormal* CastVectorListPolygonVertexNormal
-(
-    BrlHandle handle
-) {
-    BRLCAD::VectorList::PolygonVertexNormal* ret = nullptr;
-    if (handle != nullptr) {
-        if (handle->Magic() == VectorListPolygonVertexNormalMagic)
-            ret = static_cast<VectorListPolygonVertexNormalData*>(handle)->Value();
-        else
-            bu_log("CastVectorListPolygonVertexNormal: wrong handle");
-    }
-    return ret;
-}
-
-
-BRLCAD::VectorList::TriangleStart* CastVectorListTriangleStart
-(
-    BrlHandle handle
-) {
-    BRLCAD::VectorList::TriangleStart* ret = nullptr;
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleStartMagic)
             ret = static_cast<VectorListTriangleStartData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleStart: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::TriangleMove* CastVectorListTriangleMove
+VectorList::TriangleMove* CastVectorListTriangleMove
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::TriangleMove* ret = nullptr;
+    VectorList::TriangleMove* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleMoveMagic)
             ret = static_cast<VectorListTriangleMoveData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleMove: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::TriangleDraw* CastVectorListTriangleDraw
+VectorList::TriangleDraw* CastVectorListTriangleDraw
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::TriangleDraw* ret = nullptr;
+    VectorList::TriangleDraw* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleDrawMagic)
             ret = static_cast<VectorListTriangleDrawData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleDraw: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::TriangleEnd* CastVectorListTriangleEnd
+VectorList::TriangleEnd* CastVectorListTriangleEnd
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::TriangleEnd* ret = nullptr;
+    VectorList::TriangleEnd* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleEndMagic)
             ret = static_cast<VectorListTriangleEndData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleEnd: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::VectorList::TriangleVertexNormal* CastVectorListTriangleVertexNormal
+VectorList::TriangleVertexNormal* CastVectorListTriangleVertexNormal
 (
     BrlHandle handle
 ) {
-    BRLCAD::VectorList::TriangleVertexNormal* ret = nullptr;
+    VectorList::TriangleVertexNormal* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleVertexNormalMagic)
             ret = static_cast<VectorListTriangleVertexNormalData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleVertexNormal: wrong handle");
     }
+
+    return ret;
+}
+
+
+VectorList::PolygonStart* CastVectorListPolygonStart
+(
+    BrlHandle handle
+) {
+    VectorList::PolygonStart* ret = nullptr;
+
+    if (handle != nullptr) {
+        if (handle->Magic() == VectorListPolygonStartMagic)
+            ret = static_cast<VectorListPolygonStartData*>(handle)->Value();
+        else
+            bu_log("CastVectorListPolygonStart: wrong handle");
+    }
+
+    return ret;
+}
+
+
+VectorList::PolygonMove* CastVectorListPolygonMove
+(
+    BrlHandle handle
+) {
+    VectorList::PolygonMove* ret = nullptr;
+
+    if (handle != nullptr) {
+        if (handle->Magic() == VectorListPolygonMoveMagic)
+            ret = static_cast<VectorListPolygonMoveData*>(handle)->Value();
+        else
+            bu_log("CastVectorListPolygonMove: wrong handle");
+    }
+
+    return ret;
+}
+
+
+VectorList::PolygonDraw* CastVectorListPolygonDraw
+(
+    BrlHandle handle
+) {
+    VectorList::PolygonDraw* ret = nullptr;
+
+    if (handle != nullptr) {
+        if (handle->Magic() == VectorListPolygonDrawMagic)
+            ret = static_cast<VectorListPolygonDrawData*>(handle)->Value();
+        else
+            bu_log("CastVectorListPolygonDraw: wrong handle");
+    }
+
+    return ret;
+}
+
+
+VectorList::PolygonEnd* CastVectorListPolygonEnd
+(
+    BrlHandle handle
+) {
+    VectorList::PolygonEnd* ret = nullptr;
+
+    if (handle != nullptr) {
+        if (handle->Magic() == VectorListPolygonEndMagic)
+            ret = static_cast<VectorListPolygonEndData*>(handle)->Value();
+        else
+            bu_log("CastVectorListPolygonEnd: wrong handle");
+    }
+
+    return ret;
+}
+
+
+VectorList::PolygonVertexNormal* CastVectorListPolygonVertexNormal
+(
+    BrlHandle handle
+) {
+    VectorList::PolygonVertexNormal* ret = nullptr;
+
+    if (handle != nullptr) {
+        if (handle->Magic() == VectorListPolygonVertexNormalMagic)
+            ret = static_cast<VectorListPolygonVertexNormalData*>(handle)->Value();
+        else
+            bu_log("CastVectorListPolygonVertexNormal: wrong handle");
+    }
+
+    return ret;
+}
+
+
+VectorList::DisplaySpace* CastVectorListDisplaySpace
+(
+    BrlHandle handle
+) {
+    VectorList::DisplaySpace* ret = nullptr;
+
+    if (handle != nullptr) {
+        if (handle->Magic() == VectorListDisplaySpaceMagic)
+            ret = static_cast<VectorListDisplaySpaceData*>(handle)->Value();
+        else
+            bu_log("CastVectorListDisplaySpace: wrong handle");
+    }
+
+    return ret;
+}
+
+
+VectorList::ModelSpace* CastVectorListModelSpace
+(
+    BrlHandle handle
+) {
+    VectorList::ModelSpace* ret = nullptr;
+
+    if (handle != nullptr) {
+        if (handle->Magic() == VectorListModelSpaceMagic)
+            ret = static_cast<VectorListModelSpaceData*>(handle)->Value();
+        else
+            bu_log("CastVectorListModelSpace: wrong handle");
+    }
+
     return ret;
 }
 
@@ -623,49 +659,49 @@ Object::AttributeIterator* CastObjectAttributeIterator
 
 BrlObject DowncastObject
 (
-    BRLCAD::Object* object
+    Object* object
 ) {
     BrlObject ret = nullptr;
 
     if (object != nullptr) {
         const char* typeName = object->Type();
 
-        if (typeName == BRLCAD::Arb8::ClassName())
-            ret = new Arb8Data(static_cast<BRLCAD::Arb8*>(object));
-        else if (typeName == BRLCAD::BagOfTriangles::ClassName())
-            ret = new BagOfTrianglesData(static_cast<BRLCAD::BagOfTriangles*>(object));
-        else if (typeName == BRLCAD::Combination::ClassName())
-            ret = new CombinationData(static_cast<BRLCAD::Combination*>(object));
-        else if (typeName == BRLCAD::Cone::ClassName())
-            ret = new ConeData(static_cast<BRLCAD::Cone*>(object));
-        else if (typeName == BRLCAD::Ellipsoid::ClassName())
-            ret = new EllipsoidData(static_cast<BRLCAD::Ellipsoid*>(object));
-        else if (typeName == BRLCAD::EllipticalTorus::ClassName())
-            ret = new EllipticalTorusData(static_cast<BRLCAD::EllipticalTorus*>(object));
-        else if (typeName == BRLCAD::Halfspace::ClassName())
-            ret = new HalfspaceData(static_cast<BRLCAD::Halfspace*>(object));
-        else if (typeName == BRLCAD::HyperbolicCylinder::ClassName())
-            ret = new HyperbolicCylinderData(static_cast<BRLCAD::HyperbolicCylinder*>(object));
-        else if (typeName == BRLCAD::Hyperboloid::ClassName())
-            ret = new HyperboloidData(static_cast<BRLCAD::Hyperboloid*>(object));
-        else if (typeName == BRLCAD::NonManifoldGeometry::ClassName())
-            ret = new NonManifoldGeometryData(static_cast<BRLCAD::NonManifoldGeometry*>(object));
-        else if (typeName == BRLCAD::Paraboloid::ClassName())
-            ret = new ParaboloidData(static_cast<BRLCAD::Paraboloid*>(object));
-        else if (typeName == BRLCAD::Particle::ClassName())
-            ret = new ParticleData(static_cast<BRLCAD::Particle*>(object));
-        else if (typeName == BRLCAD::Sphere::ClassName())
-            ret = new SphereData(static_cast<BRLCAD::Sphere*>(object));
-        else if (typeName == BRLCAD::Torus::ClassName())
-            ret = new TorusData(static_cast<BRLCAD::Torus*>(object));
-        else if (typeName == BRLCAD::Unknown::ClassName())
-            ret = new UnknownData(static_cast<BRLCAD::Unknown*>(object));
-        else if (typeName == BRLCAD::ParabolicCylinder::ClassName())
-            ret = new ParabolicCylinderData(static_cast<BRLCAD::ParabolicCylinder*>(object));
-        else if (typeName == BRLCAD::Pipe::ClassName())
-            ret = new PipeData(static_cast<BRLCAD::Pipe*>(object));
-        else if (typeName == BRLCAD::Sketch::ClassName())
-            ret = new SketchData(static_cast<BRLCAD::Sketch*>(object));
+        if (typeName == Arb8::ClassName())
+            ret = new Arb8Data(static_cast<Arb8*>(object));
+        else if (typeName == BagOfTriangles::ClassName())
+            ret = new BagOfTrianglesData(static_cast<BagOfTriangles*>(object));
+        else if (typeName == Combination::ClassName())
+            ret = new CombinationData(static_cast<Combination*>(object));
+        else if (typeName == Cone::ClassName())
+            ret = new ConeData(static_cast<Cone*>(object));
+        else if (typeName == Ellipsoid::ClassName())
+            ret = new EllipsoidData(static_cast<Ellipsoid*>(object));
+        else if (typeName == EllipticalTorus::ClassName())
+            ret = new EllipticalTorusData(static_cast<EllipticalTorus*>(object));
+        else if (typeName == Halfspace::ClassName())
+            ret = new HalfspaceData(static_cast<Halfspace*>(object));
+        else if (typeName == HyperbolicCylinder::ClassName())
+            ret = new HyperbolicCylinderData(static_cast<HyperbolicCylinder*>(object));
+        else if (typeName == Hyperboloid::ClassName())
+            ret = new HyperboloidData(static_cast<Hyperboloid*>(object));
+        else if (typeName == NonManifoldGeometry::ClassName())
+            ret = new NonManifoldGeometryData(static_cast<NonManifoldGeometry*>(object));
+        else if (typeName == Paraboloid::ClassName())
+            ret = new ParaboloidData(static_cast<Paraboloid*>(object));
+        else if (typeName == Particle::ClassName())
+            ret = new ParticleData(static_cast<Particle*>(object));
+        else if (typeName == Sphere::ClassName())
+            ret = new SphereData(static_cast<Sphere*>(object));
+        else if (typeName == Torus::ClassName())
+            ret = new TorusData(static_cast<Torus*>(object));
+        else if (typeName == Unknown::ClassName())
+            ret = new UnknownData(static_cast<Unknown*>(object));
+        else if (typeName == ParabolicCylinder::ClassName())
+            ret = new ParabolicCylinderData(static_cast<ParabolicCylinder*>(object));
+        else if (typeName == Pipe::ClassName())
+            ret = new PipeData(static_cast<Pipe*>(object));
+        else if (typeName == Sketch::ClassName())
+            ret = new SketchData(static_cast<Sketch*>(object));
         else
             // Fallback for types not explicitly wrapped or unknown
             ret = new ObjectData(object);
@@ -1036,17 +1072,19 @@ NonManifoldGeometry::RegionIterator* CastNonManifoldGeometryRegionIterator
 }
 
 
-BRLCAD::ParabolicCylinder* CastParabolicCylinder
+ParabolicCylinder* CastParabolicCylinder
 (
     BrlHandle handle
 ) {
-    BRLCAD::ParabolicCylinder* ret = nullptr;
+    ParabolicCylinder* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == ParabolicCylinderMagic)
             ret = static_cast<ParabolicCylinderData*>(handle)->Pointer();
         else
             bu_log("CastParabolicCylinder: wrong handle");
     }
+
     return ret;
 }
 
@@ -1089,58 +1127,66 @@ Particle* CastParticle
 }
 
 
-BRLCAD::Pipe* CastPipe
+Pipe* CastPipe
 (
     BrlHandle handle
 ) {
-    BRLCAD::Pipe* ret = nullptr;
+    Pipe* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == PipeMagic)
             ret = static_cast<PipeData*>(handle)->Pointer();
         else
             bu_log("CastPipe: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::Pipe::ControlPoint* CastPipeControlPoint
+Pipe::ControlPoint* CastPipeControlPoint
 (
     BrlHandle handle
 ) {
-    BRLCAD::Pipe::ControlPoint* ret = nullptr;
+    Pipe::ControlPoint* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == PipeControlPointMagic)
             ret = &(static_cast<PipeControlPointData*>(handle)->Value());
         else
             bu_log("CastPipeControlPoint: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::Sketch* CastSketch
+Sketch* CastSketch
 (
     BrlHandle handle
 ) {
-    BRLCAD::Sketch* ret = nullptr;
+    Sketch* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == SketchMagic)
             ret = static_cast<SketchData*>(handle)->Pointer();
         else
             bu_log("CastSketch: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::Sketch::Segment* CastSketchSegment
+Sketch::Segment* CastSketchSegment
 (
     BrlHandle handle
 ) {
-    BRLCAD::Sketch::Segment* ret = nullptr;
+    Sketch::Segment* ret = nullptr;
+
     if (handle != nullptr) {
         const char* magic = handle->Magic();
+
         if (magic == SketchSegmentMagic)
             ret = static_cast<SketchSegmentData*>(handle)->Pointer();
         else if (magic == SketchLineMagic)
@@ -1154,66 +1200,75 @@ BRLCAD::Sketch::Segment* CastSketchSegment
         else
             bu_log("CastSketchSegment: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::Sketch::Line* CastSketchLine
+Sketch::Line* CastSketchLine
 (
     BrlHandle handle
 ) {
-    BRLCAD::Sketch::Line* ret = nullptr;
+    Sketch::Line* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == SketchLineMagic)
             ret = static_cast<SketchLineData*>(handle)->Pointer();
         else
             bu_log("CastSketchLine: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::Sketch::CircularArc* CastSketchCircularArc
+Sketch::CircularArc* CastSketchCircularArc
 (
     BrlHandle handle
 ) {
-    BRLCAD::Sketch::CircularArc* ret = nullptr;
+    Sketch::CircularArc* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == SketchCircularArcMagic)
             ret = static_cast<SketchCircularArcData*>(handle)->Pointer();
         else
             bu_log("CastSketchCircularArc: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::Sketch::Nurb* CastSketchNurb
+Sketch::Nurb* CastSketchNurb
 (
     BrlHandle handle
 ) {
-    BRLCAD::Sketch::Nurb* ret = nullptr;
+    Sketch::Nurb* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == SketchNurbMagic)
             ret = static_cast<SketchNurbData*>(handle)->Pointer();
         else
             bu_log("CastSketchNurb: wrong handle");
     }
+
     return ret;
 }
 
 
-BRLCAD::Sketch::Bezier* CastSketchBezier
+Sketch::Bezier* CastSketchBezier
 (
     BrlHandle handle
 ) {
-    BRLCAD::Sketch::Bezier* ret = nullptr;
+    Sketch::Bezier* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == SketchBezierMagic)
             ret = static_cast<SketchBezierData*>(handle)->Pointer();
         else
             bu_log("CastSketchBezier: wrong handle");
     }
+
     return ret;
 }
 
@@ -1256,16 +1311,18 @@ Torus* CastTorus
 }
 
 
-BRLCAD::Unknown* CastUnknown
+Unknown* CastUnknown
 (
     BrlHandle handle
 ) {
-    BRLCAD::Unknown* ret = nullptr;
+    Unknown* ret = nullptr;
+
     if (handle != nullptr) {
         if (handle->Magic() == UnknownMagic)
             ret = static_cast<UnknownData*>(handle)->Pointer();
         else
             bu_log("CastUnknown: wrong handle");
     }
+
     return ret;
 }
