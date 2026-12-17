@@ -34,10 +34,6 @@ def main(argv=None):
             with FileDatabase() as database:
                 filename = "gettitle.g"
 
-                if not os.path.exists(filename):
-                    print(f"Error: {filename} not found", file=sys.stderr)
-                    return 1
-
                 if database.Load(filename):
                     database.SetTitle("get Title")
 
