@@ -54,7 +54,6 @@ int BrlPatchVersion(void) {
 const char* const Vector2DMagic                          = "BRLCAD::Vector2D";
 const char* const Vector3DMagic                          = "BRLCAD::Vector3D";
 const char* const VectorListMagic                        = "BRLCAD::VectorList";
-const char* const VectorListElementMagic                 = "BRLCAD::VectorList::Element";
 const char* const VectorListPointDrawMagic               = "BRLCAD::VectorList::PointDraw";
 const char* const VectorListPointSizeMagic               = "BRLCAD::VectorList::PointSize";
 const char* const VectorListLineMoveMagic                = "BRLCAD::VectorList::LineMove";

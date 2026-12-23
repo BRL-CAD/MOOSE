@@ -75,7 +75,6 @@ protected:
 extern const char* const Vector2DMagic;
 extern const char* const Vector3DMagic;
 extern const char* const VectorListMagic;
-extern const char* const VectorListElementMagic;
 extern const char* const VectorListPointDrawMagic;
 extern const char* const VectorListPointSizeMagic;
 extern const char* const VectorListLineMoveMagic;
@@ -204,111 +203,105 @@ public:
 };
 
 
-class VectorListElementData : public ValueData<BRLCAD::VectorList::Element*> {
+class VectorListPointDrawData : public ValueData<BRLCAD::VectorList::PointDraw> {
 public:
-    VectorListElementData(BRLCAD::VectorList::Element* pointer) : ValueData(VectorListElementMagic, pointer) {}
+    VectorListPointDrawData(const BRLCAD::VectorList::PointDraw& value) : ValueData(VectorListPointDrawMagic, value) {}
 };
 
 
-class VectorListPointDrawData : public ValueData<BRLCAD::VectorList::PointDraw*> {
+class VectorListPointSizeData : public ValueData<BRLCAD::VectorList::PointSize> {
 public:
-    VectorListPointDrawData(BRLCAD::VectorList::PointDraw* pointer) : ValueData(VectorListPointDrawMagic, pointer) {}
+    VectorListPointSizeData(const BRLCAD::VectorList::PointSize& value) : ValueData(VectorListPointSizeMagic, value) {}
 };
 
 
-class VectorListPointSizeData : public ValueData<BRLCAD::VectorList::PointSize*> {
+class VectorListLineMoveData : public ValueData<BRLCAD::VectorList::LineMove> {
 public:
-    VectorListPointSizeData(BRLCAD::VectorList::PointSize* pointer) : ValueData(VectorListPointSizeMagic, pointer) {}
+    VectorListLineMoveData(const BRLCAD::VectorList::LineMove& value) : ValueData(VectorListLineMoveMagic, value) {}
 };
 
 
-class VectorListLineMoveData : public ValueData<BRLCAD::VectorList::LineMove*> {
+class VectorListLineDrawData : public ValueData<BRLCAD::VectorList::LineDraw> {
 public:
-    VectorListLineMoveData(BRLCAD::VectorList::LineMove* pointer) : ValueData(VectorListLineMoveMagic, pointer) {}
+    VectorListLineDrawData(const BRLCAD::VectorList::LineDraw& value) : ValueData(VectorListLineDrawMagic, value) {}
 };
 
 
-class VectorListLineDrawData : public ValueData<BRLCAD::VectorList::LineDraw*> {
+class VectorListLineWidthData : public ValueData<BRLCAD::VectorList::LineWidth> {
 public:
-    VectorListLineDrawData(BRLCAD::VectorList::LineDraw* pointer) : ValueData(VectorListLineDrawMagic, pointer) {}
+    VectorListLineWidthData(const BRLCAD::VectorList::LineWidth& value) : ValueData(VectorListLineWidthMagic, value) {}
 };
 
 
-class VectorListLineWidthData : public ValueData<BRLCAD::VectorList::LineWidth*> {
+class VectorListTriangleStartData : public ValueData<BRLCAD::VectorList::TriangleStart> {
 public:
-    VectorListLineWidthData(BRLCAD::VectorList::LineWidth* pointer) : ValueData(VectorListLineWidthMagic, pointer) {}
+    VectorListTriangleStartData(const BRLCAD::VectorList::TriangleStart& value) : ValueData(VectorListTriangleStartMagic, value) {}
 };
 
 
-class VectorListTriangleStartData : public ValueData<BRLCAD::VectorList::TriangleStart*> {
+class VectorListTriangleMoveData : public ValueData<BRLCAD::VectorList::TriangleMove> {
 public:
-    VectorListTriangleStartData(BRLCAD::VectorList::TriangleStart* pointer) : ValueData(VectorListTriangleStartMagic, pointer) {}
+    VectorListTriangleMoveData(const BRLCAD::VectorList::TriangleMove& value) : ValueData(VectorListTriangleMoveMagic, value) {}
 };
 
 
-class VectorListTriangleMoveData : public ValueData<BRLCAD::VectorList::TriangleMove*> {
+class VectorListTriangleDrawData : public ValueData<BRLCAD::VectorList::TriangleDraw> {
 public:
-    VectorListTriangleMoveData(BRLCAD::VectorList::TriangleMove* pointer) : ValueData(VectorListTriangleMoveMagic, pointer) {}
+    VectorListTriangleDrawData(const BRLCAD::VectorList::TriangleDraw& value) : ValueData(VectorListTriangleDrawMagic, value) {}
 };
 
 
-class VectorListTriangleDrawData : public ValueData<BRLCAD::VectorList::TriangleDraw*> {
+class VectorListTriangleEndData : public ValueData<BRLCAD::VectorList::TriangleEnd> {
 public:
-    VectorListTriangleDrawData(BRLCAD::VectorList::TriangleDraw* pointer) : ValueData(VectorListTriangleDrawMagic, pointer) {}
+    VectorListTriangleEndData(const BRLCAD::VectorList::TriangleEnd& value) : ValueData(VectorListTriangleEndMagic, value) {}
 };
 
 
-class VectorListTriangleEndData : public ValueData<BRLCAD::VectorList::TriangleEnd*> {
+class VectorListTriangleVertexNormalData : public ValueData<BRLCAD::VectorList::TriangleVertexNormal> {
 public:
-    VectorListTriangleEndData(BRLCAD::VectorList::TriangleEnd* pointer) : ValueData(VectorListTriangleEndMagic, pointer) {}
+    VectorListTriangleVertexNormalData(const BRLCAD::VectorList::TriangleVertexNormal& value) : ValueData(VectorListTriangleVertexNormalMagic, value) {}
 };
 
 
-class VectorListTriangleVertexNormalData : public ValueData<BRLCAD::VectorList::TriangleVertexNormal*> {
+class VectorListPolygonStartData : public ValueData<BRLCAD::VectorList::PolygonStart> {
 public:
-    VectorListTriangleVertexNormalData(BRLCAD::VectorList::TriangleVertexNormal* pointer) : ValueData(VectorListTriangleVertexNormalMagic, pointer) {}
+    VectorListPolygonStartData(const BRLCAD::VectorList::PolygonStart& value) : ValueData(VectorListPolygonStartMagic, value) {}
 };
 
 
-class VectorListPolygonStartData : public ValueData<BRLCAD::VectorList::PolygonStart*> {
+class VectorListPolygonMoveData : public ValueData<BRLCAD::VectorList::PolygonMove> {
 public:
-    VectorListPolygonStartData(BRLCAD::VectorList::PolygonStart* pointer) : ValueData(VectorListPolygonStartMagic, pointer) {}
+    VectorListPolygonMoveData(const BRLCAD::VectorList::PolygonMove& value) : ValueData(VectorListPolygonMoveMagic, value) {}
 };
 
 
-class VectorListPolygonMoveData : public ValueData<BRLCAD::VectorList::PolygonMove*> {
+class VectorListPolygonDrawData : public ValueData<BRLCAD::VectorList::PolygonDraw> {
 public:
-    VectorListPolygonMoveData(BRLCAD::VectorList::PolygonMove* pointer) : ValueData(VectorListPolygonMoveMagic, pointer) {}
+    VectorListPolygonDrawData(const BRLCAD::VectorList::PolygonDraw& value) : ValueData(VectorListPolygonDrawMagic, value) {}
 };
 
 
-class VectorListPolygonDrawData : public ValueData<BRLCAD::VectorList::PolygonDraw*> {
+class VectorListPolygonEndData : public ValueData<BRLCAD::VectorList::PolygonEnd> {
 public:
-    VectorListPolygonDrawData(BRLCAD::VectorList::PolygonDraw* pointer) : ValueData(VectorListPolygonDrawMagic, pointer) {}
+    VectorListPolygonEndData(const BRLCAD::VectorList::PolygonEnd& value) : ValueData(VectorListPolygonEndMagic, value) {}
 };
 
 
-class VectorListPolygonEndData : public ValueData<BRLCAD::VectorList::PolygonEnd*> {
+class VectorListPolygonVertexNormalData : public ValueData<BRLCAD::VectorList::PolygonVertexNormal> {
 public:
-    VectorListPolygonEndData(BRLCAD::VectorList::PolygonEnd* pointer) : ValueData(VectorListPolygonEndMagic, pointer) {}
+    VectorListPolygonVertexNormalData(const BRLCAD::VectorList::PolygonVertexNormal& value) : ValueData(VectorListPolygonVertexNormalMagic, value) {}
 };
 
 
-class VectorListPolygonVertexNormalData : public ValueData<BRLCAD::VectorList::PolygonVertexNormal*> {
+class VectorListDisplaySpaceData : public ValueData<BRLCAD::VectorList::DisplaySpace> {
 public:
-    VectorListPolygonVertexNormalData(BRLCAD::VectorList::PolygonVertexNormal* pointer) : ValueData(VectorListPolygonVertexNormalMagic, pointer) {}
+    VectorListDisplaySpaceData(const BRLCAD::VectorList::DisplaySpace& value) : ValueData(VectorListDisplaySpaceMagic, value) {}
 };
 
 
-class VectorListDisplaySpaceData : public ValueData<BRLCAD::VectorList::DisplaySpace*> {
+class VectorListModelSpaceData : public ValueData<BRLCAD::VectorList::ModelSpace> {
 public:
-    VectorListDisplaySpaceData(BRLCAD::VectorList::DisplaySpace* pointer) : ValueData(VectorListDisplaySpaceMagic, pointer) {}
-};
-
-
-class VectorListModelSpaceData : public ValueData<BRLCAD::VectorList::ModelSpace*> {
-public:
-    VectorListModelSpaceData(BRLCAD::VectorList::ModelSpace* pointer) : ValueData(VectorListModelSpaceMagic, pointer) {}
+    VectorListModelSpaceData(const BRLCAD::VectorList::ModelSpace& value) : ValueData(VectorListModelSpaceMagic, value) {}
 };
 
 

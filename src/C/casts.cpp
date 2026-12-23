@@ -45,7 +45,6 @@ BrlData* CastHandle
         if ((handleMagic == Vector2DMagic) ||
             (handleMagic == Vector3DMagic) ||
             (handleMagic == VectorListMagic) ||
-            (handleMagic == VectorListElementMagic) ||
             (handleMagic == VectorListPointDrawMagic) ||
             (handleMagic == VectorListPointSizeMagic) ||
             (handleMagic == VectorListLineMoveMagic) ||
@@ -176,42 +175,40 @@ VectorList::Element* CastVectorListElement
     if (handle != nullptr) {
         const char* magic = handle->Magic();
 
-        if (magic == VectorListElementMagic)
-            ret = static_cast<VectorListElementData*>(handle)->Value();
-        else if (magic == VectorListPointDrawMagic)
-            ret = static_cast<VectorListPointDrawData*>(handle)->Value();
+        if (magic == VectorListPointDrawMagic)
+            ret = &static_cast<VectorListPointDrawData*>(handle)->Value();
         else if (magic == VectorListPointSizeMagic)
-            ret = static_cast<VectorListPointSizeData*>(handle)->Value();
+            ret = &static_cast<VectorListPointSizeData*>(handle)->Value();
         else if (magic == VectorListLineMoveMagic)
-            ret = static_cast<VectorListLineMoveData*>(handle)->Value();
+            ret = &static_cast<VectorListLineMoveData*>(handle)->Value();
         else if (magic == VectorListLineDrawMagic)
-            ret = static_cast<VectorListLineDrawData*>(handle)->Value();
+            ret = &static_cast<VectorListLineDrawData*>(handle)->Value();
         else if (magic == VectorListLineWidthMagic)
-            ret = static_cast<VectorListLineWidthData*>(handle)->Value();
+            ret = &static_cast<VectorListLineWidthData*>(handle)->Value();
         else if (magic == VectorListTriangleStartMagic)
-            ret = static_cast<VectorListTriangleStartData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleStartData*>(handle)->Value();
         else if (magic == VectorListTriangleMoveMagic)
-            ret = static_cast<VectorListTriangleMoveData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleMoveData*>(handle)->Value();
         else if (magic == VectorListTriangleDrawMagic)
-            ret = static_cast<VectorListTriangleDrawData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleDrawData*>(handle)->Value();
         else if (magic == VectorListTriangleEndMagic)
-            ret = static_cast<VectorListTriangleEndData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleEndData*>(handle)->Value();
         else if (magic == VectorListTriangleVertexNormalMagic)
-            ret = static_cast<VectorListTriangleVertexNormalData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleVertexNormalData*>(handle)->Value();
         else if (magic == VectorListPolygonStartMagic)
-            ret = static_cast<VectorListPolygonStartData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonStartData*>(handle)->Value();
         else if (magic == VectorListPolygonMoveMagic)
-            ret = static_cast<VectorListPolygonMoveData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonMoveData*>(handle)->Value();
         else if (magic == VectorListPolygonDrawMagic)
-            ret = static_cast<VectorListPolygonDrawData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonDrawData*>(handle)->Value();
         else if (magic == VectorListPolygonEndMagic)
-            ret = static_cast<VectorListPolygonEndData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonEndData*>(handle)->Value();
         else if (magic == VectorListPolygonVertexNormalMagic)
-            ret = static_cast<VectorListPolygonVertexNormalData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonVertexNormalData*>(handle)->Value();
         else if (magic == VectorListDisplaySpaceMagic)
-            ret = static_cast<VectorListDisplaySpaceData*>(handle)->Value();
+            ret = &static_cast<VectorListDisplaySpaceData*>(handle)->Value();
         else if (magic == VectorListModelSpaceMagic)
-            ret = static_cast<VectorListModelSpaceData*>(handle)->Value();
+            ret = &static_cast<VectorListModelSpaceData*>(handle)->Value();
         else
             bu_log("CastVectorListElement: wrong handle");
     }
@@ -228,7 +225,7 @@ VectorList::PointDraw* CastVectorListPointDraw
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListPointDrawMagic)
-            ret = static_cast<VectorListPointDrawData*>(handle)->Value();
+            ret = &static_cast<VectorListPointDrawData*>(handle)->Value();
         else
             bu_log("CastVectorListPointDraw: wrong handle");
     }
@@ -245,7 +242,7 @@ VectorList::PointSize* CastVectorListPointSize
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListPointSizeMagic)
-            ret = static_cast<VectorListPointSizeData*>(handle)->Value();
+            ret = &static_cast<VectorListPointSizeData*>(handle)->Value();
         else
             bu_log("CastVectorListPointSize: wrong handle");
     }
@@ -262,7 +259,7 @@ VectorList::LineMove* CastVectorListLineMove
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListLineMoveMagic)
-            ret = static_cast<VectorListLineMoveData*>(handle)->Value();
+            ret = &static_cast<VectorListLineMoveData*>(handle)->Value();
         else
             bu_log("CastVectorListLineMove: wrong handle");
     }
@@ -279,7 +276,7 @@ VectorList::LineDraw* CastVectorListLineDraw
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListLineDrawMagic)
-            ret = static_cast<VectorListLineDrawData*>(handle)->Value();
+            ret = &static_cast<VectorListLineDrawData*>(handle)->Value();
         else
             bu_log("CastVectorListLineDraw: wrong handle");
     }
@@ -296,7 +293,7 @@ VectorList::LineWidth* CastVectorListLineWidth
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListLineWidthMagic)
-            ret = static_cast<VectorListLineWidthData*>(handle)->Value();
+            ret = &static_cast<VectorListLineWidthData*>(handle)->Value();
         else
             bu_log("CastVectorListLineWidth: wrong handle");
     }
@@ -313,7 +310,7 @@ VectorList::TriangleStart* CastVectorListTriangleStart
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleStartMagic)
-            ret = static_cast<VectorListTriangleStartData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleStartData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleStart: wrong handle");
     }
@@ -330,7 +327,7 @@ VectorList::TriangleMove* CastVectorListTriangleMove
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleMoveMagic)
-            ret = static_cast<VectorListTriangleMoveData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleMoveData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleMove: wrong handle");
     }
@@ -347,7 +344,7 @@ VectorList::TriangleDraw* CastVectorListTriangleDraw
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleDrawMagic)
-            ret = static_cast<VectorListTriangleDrawData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleDrawData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleDraw: wrong handle");
     }
@@ -364,7 +361,7 @@ VectorList::TriangleEnd* CastVectorListTriangleEnd
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleEndMagic)
-            ret = static_cast<VectorListTriangleEndData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleEndData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleEnd: wrong handle");
     }
@@ -381,7 +378,7 @@ VectorList::TriangleVertexNormal* CastVectorListTriangleVertexNormal
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListTriangleVertexNormalMagic)
-            ret = static_cast<VectorListTriangleVertexNormalData*>(handle)->Value();
+            ret = &static_cast<VectorListTriangleVertexNormalData*>(handle)->Value();
         else
             bu_log("CastVectorListTriangleVertexNormal: wrong handle");
     }
@@ -398,7 +395,7 @@ VectorList::PolygonStart* CastVectorListPolygonStart
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListPolygonStartMagic)
-            ret = static_cast<VectorListPolygonStartData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonStartData*>(handle)->Value();
         else
             bu_log("CastVectorListPolygonStart: wrong handle");
     }
@@ -415,7 +412,7 @@ VectorList::PolygonMove* CastVectorListPolygonMove
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListPolygonMoveMagic)
-            ret = static_cast<VectorListPolygonMoveData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonMoveData*>(handle)->Value();
         else
             bu_log("CastVectorListPolygonMove: wrong handle");
     }
@@ -432,7 +429,7 @@ VectorList::PolygonDraw* CastVectorListPolygonDraw
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListPolygonDrawMagic)
-            ret = static_cast<VectorListPolygonDrawData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonDrawData*>(handle)->Value();
         else
             bu_log("CastVectorListPolygonDraw: wrong handle");
     }
@@ -449,7 +446,7 @@ VectorList::PolygonEnd* CastVectorListPolygonEnd
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListPolygonEndMagic)
-            ret = static_cast<VectorListPolygonEndData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonEndData*>(handle)->Value();
         else
             bu_log("CastVectorListPolygonEnd: wrong handle");
     }
@@ -466,7 +463,7 @@ VectorList::PolygonVertexNormal* CastVectorListPolygonVertexNormal
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListPolygonVertexNormalMagic)
-            ret = static_cast<VectorListPolygonVertexNormalData*>(handle)->Value();
+            ret = &static_cast<VectorListPolygonVertexNormalData*>(handle)->Value();
         else
             bu_log("CastVectorListPolygonVertexNormal: wrong handle");
     }
@@ -483,7 +480,7 @@ VectorList::DisplaySpace* CastVectorListDisplaySpace
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListDisplaySpaceMagic)
-            ret = static_cast<VectorListDisplaySpaceData*>(handle)->Value();
+            ret = &static_cast<VectorListDisplaySpaceData*>(handle)->Value();
         else
             bu_log("CastVectorListDisplaySpace: wrong handle");
     }
@@ -500,7 +497,7 @@ VectorList::ModelSpace* CastVectorListModelSpace
 
     if (handle != nullptr) {
         if (handle->Magic() == VectorListModelSpaceMagic)
-            ret = static_cast<VectorListModelSpaceData*>(handle)->Value();
+            ret = &static_cast<VectorListModelSpaceData*>(handle)->Value();
         else
             bu_log("CastVectorListModelSpace: wrong handle");
     }
