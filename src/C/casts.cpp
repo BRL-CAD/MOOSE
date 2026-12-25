@@ -622,13 +622,13 @@ Object* CastObject
             ret = static_cast<HyperboloidData*>(handle)->Pointer();
         else if (handleMagic == NonManifoldGeometryMagic)
             ret = static_cast<NonManifoldGeometryData*>(handle)->Pointer();
-            else if (handleMagic == ParabolicCylinderMagic)
-        ret = static_cast<ParabolicCylinderData*>(handle)->Pointer();
+        else if (handleMagic == ParabolicCylinderMagic)
+            ret = static_cast<ParabolicCylinderData*>(handle)->Pointer();
         else if (handleMagic == ParaboloidMagic)
             ret = static_cast<ParaboloidData*>(handle)->Pointer();
         else if (handleMagic == ParticleMagic)
             ret = static_cast<ParticleData*>(handle)->Pointer();
-                else if (handleMagic == PipeMagic)
+        else if (handleMagic == PipeMagic)
             ret = static_cast<PipeData*>(handle)->Pointer();
         else if (handleMagic == SketchMagic)
             ret = static_cast<SketchData*>(handle)->Pointer();
@@ -636,8 +636,8 @@ Object* CastObject
             ret = static_cast<SphereData*>(handle)->Pointer();
         else if (handleMagic == TorusMagic)
             ret = static_cast<TorusData*>(handle)->Pointer();
-            else if (handleMagic == UnknownMagic)
-        ret = static_cast<UnknownData*>(handle)->Pointer();
+        else if (handleMagic == UnknownMagic)
+            ret = static_cast<UnknownData*>(handle)->Pointer();
         else
             bu_log("CastObject: wrong handle");
     }
