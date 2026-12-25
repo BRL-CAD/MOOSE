@@ -22,7 +22,6 @@
 # BRL-CAD core simplified Python interface:
 #       Python interface implementation for the ConstDatabase.cpp
 
-import os
 import ctypes
 from ._bindings import _lib
 from .Handle import Handle
@@ -56,11 +55,7 @@ class ConstDatabase(Handle):
         c_file = ctypes.c_char_p(file_name.encode('utf-8'))
         status = _lib.BrlConstDatabaseLoad(self._handle, c_file)
 
-        if status == 0:
-            self.close()
-            return False
-
-        return True
+        return status != 0
 
     def Title(self) -> str:
         """Extracts and decodes the database internal title header."""
