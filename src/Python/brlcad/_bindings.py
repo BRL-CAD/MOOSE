@@ -83,8 +83,8 @@ _bind("BrlConstDatabaseFacetize",             c_void_p,   [c_void_p, c_char_p])
 _bind("BrlConstDatabaseSelect",               None,       [c_void_p, c_char_p])
 _bind("BrlConstDatabaseUnSelectAll",          None,       [c_void_p])
 _bind("BrlConstDatabaseSelectionIsEmpty",     c_int,      [c_void_p])
-_bind("BrlConstDatabaseBoundingBoxMinima",    None,       [c_void_p, p_double, p_double, p_double])
-_bind("BrlConstDatabaseBoundingBoxMaxima",    None,       [c_void_p, p_double, p_double, p_double])
+_bind("BrlConstDatabaseBoundingBoxMinima",    c_void_p,   [c_void_p])
+_bind("BrlConstDatabaseBoundingBoxMaxima",    c_void_p,   [c_void_p])
 _bind("BrlConstDatabaseFirstTopObject",       c_void_p,   [c_void_p])
 
 # -----------------------------------------------------------------------------

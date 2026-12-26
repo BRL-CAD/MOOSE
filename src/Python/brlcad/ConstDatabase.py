@@ -149,18 +149,28 @@ class ConstDatabase(Handle):
         if not self._handle:
             return (0.0, 0.0, 0.0)
 
-        x, y, z = ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
-        _lib.BrlConstDatabaseBoundingBoxMinima(self._handle, ctypes.byref(x), ctypes.byref(y), ctypes.byref(z))
-        return (x.value, y.value, z.value)
+        vec_handle = _lib.BrlConstDatabaseBoundingBoxMinima(self._handle)
+        if not vec_handle:
+            return (0.0, 0.0, 0.0)
+        x = _lib.BrlVector3DX(vec_handle)
+        y = _lib.BrlVector3DY(vec_handle)
+        z = _lib.BrlVector3DZ(vec_handle)
+        _lib.BrlDeleteHandle(vec_handle)
+        return (x, y, z)
 
     def BoundingBoxMaxima(self):
         """Returns a 3-tuple (x, y, z) indicating the maximum bounding space corner coordinates."""
         if not self._handle:
             return (0.0, 0.0, 0.0)
 
-        x, y, z = ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
-        _lib.BrlConstDatabaseBoundingBoxMaxima(self._handle, ctypes.byref(x), ctypes.byref(y), ctypes.byref(z))
-        return (x.value, y.value, z.value)
+        vec_handle = _lib.BrlConstDatabaseBoundingBoxMaxima(self._handle)
+        if not vec_handle:
+            return (0.0, 0.0, 0.0)
+        x = _lib.BrlVector3DX(vec_handle)
+        y = _lib.BrlVector3DY(vec_handle)
+        z = _lib.BrlVector3DZ(vec_handle)
+        _lib.BrlDeleteHandle(vec_handle)
+        return (x, y, z)
 
     def FirstTopObject(self) -> ctypes.c_void_p:
         """Returns the raw pointer to the first top-level object iterator."""
