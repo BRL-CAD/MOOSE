@@ -39,15 +39,19 @@ class ConstDatabase(Handle):
 
         # If no handle was passed, allocate a new one using the C-bindings
         if handle is None:
-            handle = _lib.BrlNewConstDatabase()
+            handle = self._new_handle()
 
         # Pass it up to the parent Object class
         super().__init__(handle=handle, owned=owned)
 
+    def _new_handle(self):
+        """Creates the C handle for this class. Subclasses override this."""
+        return _lib.BrlNewConstDatabase()
+
     def Load(self, file_name: str) -> bool:
         """Loads a BRL-CAD database file using the existing handle."""
         if not self._handle:
-            native_handle = _lib.BrlNewConstDatabase()
+            native_handle = self._new_handle()
             self._handle = native_handle if native_handle else None
             if not self._handle:
                 return False
