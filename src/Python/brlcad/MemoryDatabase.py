@@ -29,7 +29,6 @@ from .Database import Database
 class MemoryDatabase(Database):
     """Object-oriented Python interface for the in-memory BRL-CAD MemoryDatabase."""
 
-    def __init__(self):
-        self._handle = _lib.BrlNewMemoryDatabase()
-        if not self._handle:
-            self._handle = None
+    def _new_handle(self):
+        """Creates the C handle for a MemoryDatabase."""
+        return _lib.BrlNewMemoryDatabase()

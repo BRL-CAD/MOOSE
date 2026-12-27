@@ -591,7 +591,4 @@ class VectorList(Handle):
         """Secondary write helper."""
         if not self._handle or not element._handle:
             return False
-        res = _lib.BrlVectorListAppend(self._handle, element._handle) != 0
-        if res:
-            element._owned = False
-        return res
+        return _lib.BrlVectorListAppend(self._handle, element._handle) != 0

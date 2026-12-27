@@ -30,8 +30,9 @@ from .ConstDatabase import ConstDatabase
 class Database(ConstDatabase):
     """Intermediate parent class providing read-write capabilities (SetTitle)."""
 
-    def __init__(self):
-        super().__init__()
+    def _new_handle(self):
+        """Database is abstract in C++, so there is no C constructor for it."""
+        raise TypeError("Database cannot be created directly; use FileDatabase or MemoryDatabase.")
 
     def SetTitle(self, title: str):
         """Modifies the internal title tracking string inside the database header."""

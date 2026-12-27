@@ -39,15 +39,19 @@ class ConstDatabase(Handle):
 
         # If no handle was passed, allocate a new one using the C-bindings
         if handle is None:
-            handle = _lib.BrlNewConstDatabase()
+            handle = self._new_handle()
 
         # Pass it up to the parent Object class
         super().__init__(handle=handle, owned=owned)
 
+    def _new_handle(self):
+        """Creates the C handle for this class. Subclasses override this."""
+        return _lib.BrlNewConstDatabase()
+
     def Load(self, file_name: str) -> bool:
         """Loads a BRL-CAD database file using the existing handle."""
         if not self._handle:
-            native_handle = _lib.BrlNewConstDatabase()
+            native_handle = self._new_handle()
             self._handle = native_handle if native_handle else None
             if not self._handle:
                 return False
@@ -149,18 +153,28 @@ class ConstDatabase(Handle):
         if not self._handle:
             return (0.0, 0.0, 0.0)
 
-        x, y, z = ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
-        _lib.BrlConstDatabaseBoundingBoxMinima(self._handle, ctypes.byref(x), ctypes.byref(y), ctypes.byref(z))
-        return (x.value, y.value, z.value)
+        vec_handle = _lib.BrlConstDatabaseBoundingBoxMinima(self._handle)
+        if not vec_handle:
+            return (0.0, 0.0, 0.0)
+        x = _lib.BrlVector3DX(vec_handle)
+        y = _lib.BrlVector3DY(vec_handle)
+        z = _lib.BrlVector3DZ(vec_handle)
+        _lib.BrlDeleteHandle(vec_handle)
+        return (x, y, z)
 
     def BoundingBoxMaxima(self):
         """Returns a 3-tuple (x, y, z) indicating the maximum bounding space corner coordinates."""
         if not self._handle:
             return (0.0, 0.0, 0.0)
 
-        x, y, z = ctypes.c_double(), ctypes.c_double(), ctypes.c_double()
-        _lib.BrlConstDatabaseBoundingBoxMaxima(self._handle, ctypes.byref(x), ctypes.byref(y), ctypes.byref(z))
-        return (x.value, y.value, z.value)
+        vec_handle = _lib.BrlConstDatabaseBoundingBoxMaxima(self._handle)
+        if not vec_handle:
+            return (0.0, 0.0, 0.0)
+        x = _lib.BrlVector3DX(vec_handle)
+        y = _lib.BrlVector3DY(vec_handle)
+        z = _lib.BrlVector3DZ(vec_handle)
+        _lib.BrlDeleteHandle(vec_handle)
+        return (x, y, z)
 
     def FirstTopObject(self) -> ctypes.c_void_p:
         """Returns the raw pointer to the first top-level object iterator."""
