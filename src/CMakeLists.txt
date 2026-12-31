@@ -190,5 +190,10 @@ IF(MODULE_C)
     ADD_TEST(NAME getTitleCTest_const COMMAND getTitleCTest const)
     ADD_TEST(NAME getTitleCTest_file COMMAND getTitleCTest file)
     ADD_TEST(NAME getTitleCTest_memory COMMAND getTitleCTest memory)
+
+    ADD_EXECUTABLE(vectorListCTest C/tests/vectorList.c)
+    TARGET_LINK_LIBRARIES(vectorListCTest brlcad)
+    ADD_TEST(NAME vectorListCTest_iterate COMMAND vectorListCTest iterate)
+
     ADD_TEST(NAME cleanupCTests COMMAND ${CMAKE_COMMAND} -E rm gettitleC.g)
 ENDIF(MODULE_C)
