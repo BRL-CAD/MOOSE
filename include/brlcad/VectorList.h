@@ -86,7 +86,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT PointDraw : public Element {
         public:
             PointDraw(void) : Element(), m_point() {}
-            PointDraw(const PointDraw& original) : VectorList::Element(original), m_point(original.m_point) {}
+            PointDraw(const PointDraw& original);
             PointDraw(const Vector3D& point) : Element(), m_point(point) {}
             ~PointDraw(void) override {}
 
@@ -109,7 +109,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT PointSize : public Element {
         public:
             PointSize(void) : Element(), m_size(1.) {}
-            PointSize(const PointSize& original) : VectorList::Element(original), m_size(original.m_size) {}
+            PointSize(const PointSize& original);
             PointSize(double size) : Element(), m_size(size) {}
             ~PointSize(void) override {}
 
@@ -132,7 +132,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT LineMove : public Element {
         public:
             LineMove(void) : Element(), m_point() {}
-            LineMove(const LineMove& original) : VectorList::Element(original), m_point(original.m_point) {}
+            LineMove(const LineMove& original);
             LineMove(const Vector3D& point) : Element(), m_point(point) {}
             ~LineMove(void) override {}
 
@@ -155,7 +155,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT LineDraw : public Element {
         public:
             LineDraw(void) : Element(), m_point() {}
-            LineDraw(const LineDraw& original) : VectorList::Element(original), m_point(original.m_point) {}
+            LineDraw(const LineDraw& original);
             LineDraw(const Vector3D& point) : Element(), m_point(point) {}
             ~LineDraw(void) override {}
 
@@ -178,7 +178,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT LineWidth : public Element {
         public:
             LineWidth(void) : Element(), m_width(1.) {}
-            LineWidth(const LineWidth& original) : VectorList::Element(original), m_width(original.m_width) {}
+            LineWidth(const LineWidth& original);
             LineWidth(double width) : Element(), m_width(width) {}
             ~LineWidth(void) override {}
 
@@ -201,7 +201,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT TriangleStart : public Element {
         public:
             TriangleStart(void) : Element(), m_normal() {}
-            TriangleStart(const TriangleStart& original) : VectorList::Element(original), m_normal(original.m_normal) {}
+            TriangleStart(const TriangleStart& original);
             TriangleStart(const Vector3D& normal) : Element(), m_normal(normal) {}
             ~TriangleStart(void) override {}
 
@@ -224,7 +224,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT TriangleMove : public Element {
         public:
             TriangleMove(void) : Element(), m_point() {}
-            TriangleMove(const TriangleMove& original) : VectorList::Element(original), m_point(original.m_point) {}
+            TriangleMove(const TriangleMove& original);
             TriangleMove(const Vector3D& point) : Element(), m_point(point) {}
             ~TriangleMove(void) override {}
 
@@ -247,7 +247,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT TriangleDraw : public Element {
         public:
             TriangleDraw(void) : Element(), m_point() {}
-            TriangleDraw(const TriangleDraw& original) : VectorList::Element(original), m_point(original.m_point) {}
+            TriangleDraw(const TriangleDraw& original);
             TriangleDraw(const Vector3D& point) : Element(), m_point(point) {}
             ~TriangleDraw(void) override {}
 
@@ -270,7 +270,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT TriangleEnd : public Element {
         public:
             TriangleEnd(void) : Element(), m_point() {}
-            TriangleEnd(const TriangleEnd& original) : VectorList::Element(original), m_point(original.m_point) {}
+            TriangleEnd(const TriangleEnd& original);
             TriangleEnd(const Vector3D& point) : Element(), m_point(point) {}
             ~TriangleEnd(void) override {}
 
@@ -293,7 +293,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT TriangleVertexNormal : public Element {
         public:
             TriangleVertexNormal(void) : Element(), m_normal() {}
-            TriangleVertexNormal(const TriangleVertexNormal& original) : VectorList::Element(original), m_normal(original.m_normal) {}
+            TriangleVertexNormal(const TriangleVertexNormal& original);
             TriangleVertexNormal(const Vector3D& normal) : Element(), m_normal(normal) {}
             ~TriangleVertexNormal(void) override {}
 
@@ -316,7 +316,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT PolygonStart : public Element {
         public:
             PolygonStart(void) : Element(), m_normal() {}
-            PolygonStart(const PolygonStart& original) : VectorList::Element(original), m_normal(original.m_normal) {}
+            PolygonStart(const PolygonStart& original);
             PolygonStart(const Vector3D& normal) : Element(), m_normal(normal) {}
             ~PolygonStart(void) override {}
 
@@ -339,7 +339,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT PolygonMove : public Element {
         public:
             PolygonMove(void) : Element(), m_point() {}
-            PolygonMove(const PolygonMove& original) : VectorList::Element(original), m_point(original.m_point) {}
+            PolygonMove(const PolygonMove& original);
             PolygonMove(const Vector3D& point) : Element(), m_point(point) {}
             ~PolygonMove(void) override {}
 
@@ -362,7 +362,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT PolygonDraw : public Element {
         public:
             PolygonDraw(void) : Element(), m_point() {}
-            PolygonDraw(const PolygonDraw& original) : VectorList::Element(original), m_point(original.m_point) {}
+            PolygonDraw(const PolygonDraw& original);
             PolygonDraw(const Vector3D& point) : Element(), m_point(point) {}
             ~PolygonDraw(void) override {}
 
@@ -385,7 +385,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT PolygonEnd : public Element {
         public:
             PolygonEnd(void) : Element(), m_point() {}
-            PolygonEnd(const PolygonEnd& original) : VectorList::Element(original), m_point(original.m_point) {}
+            PolygonEnd(const PolygonEnd& original);
             PolygonEnd(const Vector3D& point) : Element(), m_point(point) {}
             ~PolygonEnd(void) override {}
 
@@ -408,7 +408,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT PolygonVertexNormal : public Element {
         public:
             PolygonVertexNormal(void) : Element(), m_normal() {}
-            PolygonVertexNormal(const PolygonVertexNormal& original) : VectorList::Element(original), m_normal(original.m_normal) {}
+            PolygonVertexNormal(const PolygonVertexNormal& original);
             PolygonVertexNormal(const Vector3D& normal) : Element(), m_normal(normal) {}
             ~PolygonVertexNormal(void) override {}
 
@@ -431,7 +431,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT DisplaySpace : public Element {
         public:
             DisplaySpace(void) : Element(), m_referencePoint() {}
-            DisplaySpace(const DisplaySpace& original) : VectorList::Element(original), m_referencePoint(original.m_referencePoint) {}
+            DisplaySpace(const DisplaySpace& original);
             DisplaySpace(const Vector3D& referencePoint) : Element(), m_referencePoint(referencePoint) {}
             ~DisplaySpace(void) override {}
 
@@ -454,7 +454,7 @@ namespace BRLCAD {
         class BRLCAD_MOOSE_EXPORT ModelSpace : public Element {
         public:
             ModelSpace(void) : Element() {}
-            ModelSpace(const ModelSpace& original) : VectorList::Element(original) {}
+            ModelSpace(const ModelSpace& original);
             ~ModelSpace(void) override {}
 
             const ModelSpace& operator=(const ModelSpace& original);

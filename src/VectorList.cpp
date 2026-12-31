@@ -38,6 +38,14 @@ using namespace BRLCAD;
 //
 // BRLCAD::VectorList::PointDraw
 //
+VectorList::PointDraw::PointDraw
+(
+    const PointDraw& original
+) : VectorList::Element(original), m_point() {
+    SetPoint(original.Point());
+}
+
+
 const VectorList::PointDraw& VectorList::PointDraw::operator=
 (
     const PointDraw& original
@@ -87,6 +95,14 @@ VectorList::PointDraw::PointDraw
 //
 // BRLCAD::VectorList::PointSize
 //
+VectorList::PointSize::PointSize
+(
+    const PointSize& original
+) : VectorList::Element(original), m_size(1.) {
+    SetSize(original.Size());
+}
+
+
 const VectorList::PointSize& VectorList::PointSize::operator=
 (
     const PointSize& original
@@ -136,6 +152,14 @@ VectorList::PointSize::PointSize
 //
 // BRLCAD::VectorList::LineMove
 //
+VectorList::LineMove::LineMove
+(
+    const LineMove& original
+) : VectorList::Element(original), m_point() {
+    SetPoint(original.Point());
+}
+
+
 const VectorList::LineMove& VectorList::LineMove::operator=
 (
     const LineMove& original
@@ -185,6 +209,14 @@ VectorList::LineMove::LineMove
 //
 // BRLCAD::VectorList::LineDraw
 //
+VectorList::LineDraw::LineDraw
+(
+    const LineDraw& original
+) : VectorList::Element(original), m_point() {
+    SetPoint(original.Point());
+}
+
+
 const VectorList::LineDraw& VectorList::LineDraw::operator=
 (
     const LineDraw& original
@@ -234,6 +266,14 @@ VectorList::LineDraw::LineDraw
 //
 // BRLCAD::VectorList::LineWidth
 //
+VectorList::LineWidth::LineWidth
+(
+    const LineWidth& original
+) : VectorList::Element(original), m_width(1.) {
+    SetWidth(original.Width());
+}
+
+
 const VectorList::LineWidth& VectorList::LineWidth::operator=
 (
     const LineWidth& original
@@ -283,6 +323,14 @@ VectorList::LineWidth::LineWidth
 //
 // BRLCAD::VectorList::TriangleStart
 //
+VectorList::TriangleStart::TriangleStart
+(
+    const TriangleStart& original
+) : VectorList::Element(original), m_normal() {
+    SetNormal(original.Normal());
+}
+
+
 const VectorList::TriangleStart& VectorList::TriangleStart::operator=
 (
     const TriangleStart& original
@@ -332,6 +380,14 @@ VectorList::TriangleStart::TriangleStart
 //
 // BRLCAD::VectorList::TriangleMove
 //
+VectorList::TriangleMove::TriangleMove
+(
+    const TriangleMove& original
+) : VectorList::Element(original), m_point() {
+    SetPoint(original.Point());
+}
+
+
 const VectorList::TriangleMove& VectorList::TriangleMove::operator=
 (
     const TriangleMove& original
@@ -381,6 +437,14 @@ VectorList::TriangleMove::TriangleMove
 //
 // BRLCAD::VectorList::TriangleDraw
 //
+VectorList::TriangleDraw::TriangleDraw
+(
+    const TriangleDraw& original
+) : VectorList::Element(original), m_point() {
+    SetPoint(original.Point());
+}
+
+
 const VectorList::TriangleDraw& VectorList::TriangleDraw::operator=
 (
     const TriangleDraw& original
@@ -430,6 +494,14 @@ VectorList::TriangleDraw::TriangleDraw
 //
 // BRLCAD::VectorList::TriangleEnd
 //
+VectorList::TriangleEnd::TriangleEnd
+(
+    const TriangleEnd& original
+) : VectorList::Element(original), m_point() {
+    SetPoint(original.Point());
+}
+
+
 const VectorList::TriangleEnd& VectorList::TriangleEnd::operator=
 (
     const TriangleEnd& original
@@ -479,6 +551,14 @@ VectorList::TriangleEnd::TriangleEnd
 //
 // BRLCAD::VectorList::TriangleVertexNormal
 //
+VectorList::TriangleVertexNormal::TriangleVertexNormal
+(
+    const TriangleVertexNormal& original
+) : VectorList::Element(original), m_normal() {
+    SetNormal(original.Normal());
+}
+
+
 const VectorList::TriangleVertexNormal& VectorList::TriangleVertexNormal::operator=
 (
     const TriangleVertexNormal& original
@@ -528,6 +608,14 @@ VectorList::TriangleVertexNormal::TriangleVertexNormal
 //
 // BRLCAD::VectorList::PolygonStart
 //
+VectorList::PolygonStart::PolygonStart
+(
+    const PolygonStart& original
+) : VectorList::Element(original), m_normal() {
+    SetNormal(original.Normal());
+}
+
+
 const VectorList::PolygonStart& VectorList::PolygonStart::operator=
 (
     const PolygonStart& original
@@ -577,6 +665,14 @@ VectorList::PolygonStart::PolygonStart
 //
 // BRLCAD::VectorList::PolygonMove
 //
+VectorList::PolygonMove::PolygonMove
+(
+    const PolygonMove& original
+) : VectorList::Element(original), m_point() {
+    SetPoint(original.Point());
+}
+
+
 const VectorList::PolygonMove& VectorList::PolygonMove::operator=
 (
     const PolygonMove& original
@@ -626,6 +722,14 @@ VectorList::PolygonMove::PolygonMove
 //
 // BRLCAD::VectorList::PolygonDraw
 //
+VectorList::PolygonDraw::PolygonDraw
+(
+    const PolygonDraw& original
+) : VectorList::Element(original), m_point() {
+    SetPoint(original.Point());
+}
+
+
 const VectorList::PolygonDraw& VectorList::PolygonDraw::operator=
 (
     const PolygonDraw& original
@@ -675,6 +779,14 @@ VectorList::PolygonDraw::PolygonDraw
 //
 // BRLCAD::VectorList::PolygonEnd
 //
+VectorList::PolygonEnd::PolygonEnd
+(
+    const PolygonEnd& original
+) : VectorList::Element(original), m_point() {
+    SetPoint(original.Point());
+}
+
+
 const VectorList::PolygonEnd& VectorList::PolygonEnd::operator=
 (
     const PolygonEnd& original
@@ -724,6 +836,14 @@ VectorList::PolygonEnd::PolygonEnd
 //
 // BRLCAD::VectorList::PolygonVertexNormal
 //
+VectorList::PolygonVertexNormal::PolygonVertexNormal
+(
+    const PolygonVertexNormal& original
+) : VectorList::Element(original), m_normal() {
+    SetNormal(original.Normal());
+}
+
+
 const VectorList::PolygonVertexNormal& VectorList::PolygonVertexNormal::operator=
 (
     const PolygonVertexNormal& original
@@ -773,6 +893,14 @@ VectorList::PolygonVertexNormal::PolygonVertexNormal
 //
 // BRLCAD::VectorList::DisplaySpace
 //
+VectorList::DisplaySpace::DisplaySpace
+(
+    const DisplaySpace& original
+) : VectorList::Element(original), m_referencePoint() {
+    SetReferencePoint(original.ReferencePoint());
+}
+
+
 const VectorList::DisplaySpace& VectorList::DisplaySpace::operator=
 (
     const DisplaySpace& original
@@ -822,6 +950,12 @@ VectorList::DisplaySpace::DisplaySpace
 //
 // BRLCAD::VectorList::ModelSpace
 //
+VectorList::ModelSpace::ModelSpace
+(
+    const ModelSpace& original
+) : VectorList::Element(original) {}
+
+
 const VectorList::ModelSpace& VectorList::ModelSpace::operator=
 (
     const ModelSpace& original
